@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../design_system/design_system.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/insights_snapshot.dart';
 
 /// "Melhor horário para produtividade": 24 hourly bars with the peak
@@ -16,19 +17,19 @@ class InsightsProductivityCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = context.l10n;
     final ProductivityPeak? peak = snapshot.peak;
 
     return AppCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Text('MELHOR HORÁRIO PARA PRODUTIVIDADE', style: AppTypography.label),
+          Text(l10n.insightsBestTimeHeading, style: AppTypography.label),
           const SizedBox(height: AppSpacing.md),
           if (peak == null)
-            const AppEmptyState(
-              title: 'Ainda sem dados suficientes',
-              message: 'Conclui mais tarefas para descobrir o teu '
-                  'melhor horário.',
+            AppEmptyState(
+              title: l10n.insightsNoDataTitle,
+              message: l10n.insightsNoDataMessage,
               icon: Icons.schedule_outlined,
             )
           else ...<Widget>[
@@ -43,7 +44,7 @@ class InsightsProductivityCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: <Widget>[
-                Text('Pico de produtividade', style: AppTypography.bodyMedium),
+                Text(l10n.insightsPeak, style: AppTypography.bodyMedium),
                 Text(
                   '${_hour(peak.startHour)} – ${_hour(peak.endHour + 1)}',
                   style: AppTypography.mono.copyWith(

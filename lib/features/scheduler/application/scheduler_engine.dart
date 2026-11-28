@@ -1,4 +1,7 @@
+import 'dart:ui' show Locale;
+
 import '../../../core/result/result.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../tasks/domain/alarm_scheduler.dart';
 import '../../tasks/domain/task.dart';
 import '../../tasks/domain/task_occurrence.dart';
@@ -6,6 +9,7 @@ import '../../tasks/domain/task_occurrence_repository.dart';
 import '../../tasks/domain/task_repository.dart';
 import '../domain/alarm_id_generator.dart';
 import '../domain/alarm_notifier.dart';
+import '../domain/alarm_preferences.dart';
 import '../domain/alarm_record.dart';
 import '../domain/alarm_repository.dart';
 
@@ -20,7 +24,9 @@ class SchedulerEngine implements AlarmScheduler {
     required AlarmRepository alarmRepository,
     required TaskOccurrenceRepository occurrenceRepository,
     required TaskRepository taskRepository,
-  })  : _notifications = notificationService,
+    AlarmPreferencesSource? preferences,
+  })  : _preferences = preferences,
+        _notifications = notificationService,
         _alarms = alarmRepository,
         _occurrences = occurrenceRepository,
         _tasks = taskRepository;
@@ -29,18 +35,24 @@ class SchedulerEngine implements AlarmScheduler {
   final AlarmRepository _alarms;
   final TaskOccurrenceRepository _occurrences;
   final TaskRepository _tasks;
+  final AlarmPreferencesSource? _preferences;
 
   @override
   Future<Result<void>> scheduleOccurrence(TaskOccurrence occurrence) async {
     final Result<Task?> taskResult = await _tasks.getTask(occurrence.taskId);
     final Task? task = taskResult.valueOrNull;
     final String title = task?.title ?? 'GuiaGo';
+    final String languageCode =
+        (await _preferences?.current())?.languageCode ?? 'pt';
+    final AppLocalizations l10n = AppLocalizations.forLocale(
+      Locale(languageCode),
+    );
 
     final int nativeId = AlarmIdGenerator.fromOccurrenceId(occurrence.id);
     final Result<void> scheduleResult = await _notifications.scheduleAt(
       id: nativeId,
       title: title,
-      body: 'Está agendado para agora.',
+      body: l10n.notificationBody,
       scheduledAt: occurrence.scheduledAt,
       payload: occurrence.id,
     );

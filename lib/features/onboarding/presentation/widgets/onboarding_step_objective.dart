@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../design_system/design_system.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../application/onboarding_controller.dart';
 import '../../domain/settings.dart';
 import 'onboarding_step_layout.dart';
@@ -30,12 +31,11 @@ class _OnboardingStepObjectiveState
   @override
   Widget build(BuildContext context) {
     return OnboardingStepLayout(
-      title: 'Qual é o seu objetivo principal?',
-      subtitle: 'Ex: estudar todos os dias, treinar 4x por semana, '
-          'organizar o trabalho.',
+      title: context.l10n.stepObjectiveTitle,
+      subtitle: context.l10n.stepObjectiveSubtitle,
       child: AppTextField(
-        label: 'Objetivo',
-        hint: 'O que quer alcançar com o GuiaGo',
+        label: context.l10n.stepObjectiveLabel,
+        hint: context.l10n.stepObjectiveHint,
         controller: _controller,
         onChanged: (String value) => ref
             .read(onboardingControllerProvider.notifier)

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../design_system/design_system.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../application/onboarding_controller.dart';
 import '../../domain/settings.dart';
 import 'onboarding_step_layout.dart';
@@ -17,20 +18,20 @@ class OnboardingStepNotifications extends ConsumerWidget {
         ref.read(onboardingControllerProvider.notifier);
 
     return OnboardingStepLayout(
-      title: 'Como quer ser avisado?',
-      subtitle: 'Pode alterar isto mais tarde nas definições.',
+      title: context.l10n.stepNotificationsTitle,
+      subtitle: context.l10n.stepNotificationsSubtitle,
       child: Column(
         children: <Widget>[
           _PreferenceSwitch(
-            title: 'Notificações',
-            subtitle: 'Alarmes e lembretes de tarefas',
+            title: context.l10n.stepNotificationsSwitch,
+            subtitle: context.l10n.stepNotificationsSwitchHint,
             value: settings.notificationsEnabled,
             onChanged: controller.updateNotificationsEnabled,
           ),
           const SizedBox(height: AppSpacing.sm),
           _PreferenceSwitch(
-            title: 'Leitura por voz (TTS)',
-            subtitle: 'O GuiaGo lê a tarefa em voz alta ao disparar',
+            title: context.l10n.stepTtsSwitch,
+            subtitle: context.l10n.stepTtsSwitchHint,
             value: settings.ttsEnabled,
             onChanged: controller.updateTtsEnabled,
           ),

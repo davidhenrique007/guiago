@@ -39,8 +39,9 @@ dia, sons e canais, migrações v5→v9, tema, idioma, foto, permissões.
 - `google_fonts` e delegates de localização exigem cuidado nos testes.
 - Um ficheiro de localização antigo voltou a ser enviado num zip e reintroduziu
   o carregamento assíncrono (corrigido com `SynchronousFuture`).
-- Limitação: Idioma ainda parcial (Tarefas, alarme, Progresso, Insights,
-  onboarding, notificações, TTS).
+- Limitação: o idioma não traduz o texto escrito pelo utilizador (título e
+  descrição das tarefas) nem o nome dos canais Android. Na primeira execução
+  o onboarding abre em português (não há escolha de idioma antes dele).
 - Limitação: os 3 sons são tons simples, a trocar pelos preferidos.
 
 ## 7. O que precisa de telemóvel físico

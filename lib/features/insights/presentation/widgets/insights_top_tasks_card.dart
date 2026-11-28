@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../design_system/design_system.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/insights_snapshot.dart';
 
 /// "Tarefas mais concluídas": top tasks with a bar proportional to the
@@ -18,11 +19,14 @@ class InsightsTopTasksCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Text('TAREFAS MAIS CONCLUÍDAS', style: AppTypography.label),
+          Text(
+            context.l10n.insightsTopHeading,
+            style: AppTypography.label,
+          ),
           const SizedBox(height: AppSpacing.md),
           if (tasks.isEmpty)
-            const AppEmptyState(
-              title: 'Ainda sem tarefas concluídas',
+            AppEmptyState(
+              title: context.l10n.insightsTopEmpty,
               icon: Icons.task_alt_outlined,
             )
           else

@@ -6,6 +6,7 @@ class AlarmPreferences {
     required this.notificationsEnabled,
     required this.sound,
     required this.vibrationEnabled,
+    this.languageCode = 'pt',
   });
 
   /// Used when the settings cannot be read: behave as before the
@@ -19,6 +20,10 @@ class AlarmPreferences {
   final bool notificationsEnabled;
   final NotificationSound sound;
   final bool vibrationEnabled;
+
+  /// Language of the texts the system shows or speaks on its own
+  /// (notification body, voice): 'pt' or 'en'.
+  final String languageCode;
 }
 
 /// Where the notification service reads the preferences from, at the

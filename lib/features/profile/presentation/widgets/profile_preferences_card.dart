@@ -50,6 +50,7 @@ class ProfilePreferencesCard extends StatelessWidget {
           Text(l10n.sectionNotifications, style: AppTypography.label),
           const SizedBox(height: AppSpacing.sm),
           _ValueRow(
+            icon: Icons.notifications_outlined,
             label: l10n.rowNotifications,
             value: settings.notificationsEnabled
                 ? l10n.stateEnabled
@@ -58,6 +59,7 @@ class ProfilePreferencesCard extends StatelessWidget {
             onSwitch: onNotificationsChanged,
           ),
           _ValueRow(
+            icon: Icons.music_note_outlined,
             label: l10n.rowSound,
             value: ProfileSoundPicker.soundLabel(
               l10n,
@@ -66,6 +68,7 @@ class ProfilePreferencesCard extends StatelessWidget {
             onTap: onSoundTap,
           ),
           _ValueRow(
+            icon: Icons.vibration,
             label: l10n.rowVibration,
             value: settings.vibrationEnabled
                 ? l10n.vibrationOn
@@ -74,11 +77,13 @@ class ProfilePreferencesCard extends StatelessWidget {
             onSwitch: onVibrationChanged,
           ),
           _ValueRow(
+            icon: Icons.snooze,
             label: l10n.rowSnooze,
             value: l10n.minutes(settings.defaultSnoozeMinutes),
             onTap: onSnoozeTap,
           ),
           _ValueRow(
+            icon: Icons.timer_outlined,
             label: l10n.rowTolerance,
             value: l10n.minutes(settings.defaultToleranceMinutes),
             onTap: onToleranceTap,
@@ -87,6 +92,7 @@ class ProfilePreferencesCard extends StatelessWidget {
           Text(l10n.sectionAppearance, style: AppTypography.label),
           const SizedBox(height: AppSpacing.sm),
           _ValueRow(
+            icon: Icons.palette_outlined,
             label: l10n.rowTheme,
             value: ProfileThemePicker.themeModeLabel(
               l10n,
@@ -98,6 +104,7 @@ class ProfilePreferencesCard extends StatelessWidget {
           Text(l10n.sectionLanguage, style: AppTypography.label),
           const SizedBox(height: AppSpacing.sm),
           _ValueRow(
+            icon: Icons.language,
             label: l10n.rowLanguage,
             value: AppLanguage.fromCode(settings.languageCode).label,
             onTap: onLanguageTap,
@@ -106,17 +113,20 @@ class ProfilePreferencesCard extends StatelessWidget {
           Text(l10n.sectionOther, style: AppTypography.label),
           const SizedBox(height: AppSpacing.sm),
           _ValueRow(
+            icon: Icons.record_voice_over_outlined,
             label: l10n.rowTts,
             value: settings.ttsEnabled ? l10n.ttsOn : l10n.ttsOff,
             switchValue: settings.ttsEnabled,
             onSwitch: onTtsChanged,
           ),
           _ValueRow(
+            icon: Icons.wb_sunny_outlined,
             label: l10n.rowDayStart,
             value: settings.dayStartLabel,
             onTap: onDayStartTap,
           ),
           _ValueRow(
+            icon: Icons.nights_stay_outlined,
             label: l10n.rowDayEnd,
             value: settings.dayEndLabel,
             onTap: onDayEndTap,
@@ -129,6 +139,7 @@ class ProfilePreferencesCard extends StatelessWidget {
 
 class _ValueRow extends StatelessWidget {
   const _ValueRow({
+    required this.icon,
     required this.label,
     required this.value,
     this.onTap,
@@ -136,6 +147,7 @@ class _ValueRow extends StatelessWidget {
     this.onSwitch,
   });
 
+  final IconData icon;
   final String label;
   final String value;
   final VoidCallback? onTap;
@@ -153,6 +165,8 @@ class _ValueRow extends StatelessWidget {
         constraints: const BoxConstraints(minHeight: 44),
         child: Row(
           children: <Widget>[
+            Icon(icon, color: AppColors.primary, size: 22),
+            const SizedBox(width: AppSpacing.md),
             Expanded(child: Text(label, style: AppTypography.bodyMedium)),
             Text(
               value,

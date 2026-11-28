@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../design_system/design_system.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../application/dashboard_controller.dart';
 import '../../domain/dashboard_period.dart';
 import '../../domain/dashboard_snapshot.dart';
@@ -38,7 +39,10 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
       appBar: AppBar(
         backgroundColor: AppColors.background,
         elevation: 0,
-        title: Text('Meu progresso', style: AppTypography.titleLarge),
+        title: Text(
+          context.l10n.progressTitle,
+          style: AppTypography.titleLarge,
+        ),
       ),
       body: SafeArea(
         child: RefreshIndicator(
@@ -80,7 +84,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                       vertical: AppSpacing.xxl,
                     ),
                     child: AppErrorState(
-                      message: 'Não foi possível carregar o progresso.',
+                      message: context.l10n.progressLoadError,
                       onRetry: () => ref
                           .read(dashboardControllerProvider(_period).notifier)
                           .refresh(),

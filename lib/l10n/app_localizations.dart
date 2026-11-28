@@ -244,6 +244,262 @@ abstract class AppLocalizations {
   String get greetingAfternoon;
 
   String get greetingEvening;
+
+  String get tasksTitle;
+
+  String get segmentToday;
+
+  String get segmentUpcoming;
+
+  String get segmentCompleted;
+
+  String get tasksLoadError;
+
+  String get deleteTaskTitle;
+
+  String deleteTaskMessage(String title);
+
+  String get actionDelete;
+
+  String get actionEdit;
+
+  String get deleteFailed;
+
+  String get emptyNoTasksTitle;
+
+  String get emptyNoTasksMessage;
+
+  String get emptyTodayTitle;
+
+  String get emptyTodayMessage;
+
+  String get emptyUpcomingTitle;
+
+  String get emptyUpcomingMessage;
+
+  String get emptyCompletedTitle;
+
+  String get emptyCompletedMessage;
+
+  String get editTask;
+
+  String get formTitleLabel;
+
+  String get formTitleHint;
+
+  String get formDescriptionLabel;
+
+  String get formDescriptionHint;
+
+  String outsideWindowWarning(String window);
+
+  String get formRepeat;
+
+  String get formTitleRequired;
+
+  String get formSaveFailed;
+
+  String get formCreateFailed;
+
+  String get formSaveChanges;
+
+  String get formSaveTask;
+
+  String get homeLoadError;
+
+  String get updateFailed;
+
+  String get homeProgressTitle;
+
+  String homeProgressCaption(int done, int total);
+
+  String get homeNothingScheduled;
+
+  String get actionSnooze;
+
+  String get actionComplete;
+
+  String get homeAllDone;
+
+  String get homeNext;
+
+  String get homeEmptyTodayMessage;
+
+  String get bannerTitle;
+
+  String get bannerBoth;
+
+  String get bannerNotifications;
+
+  String get bannerExact;
+
+  String get bannerOpenSettings;
+
+  String get progressTitle;
+
+  String get periodWeek;
+
+  String get periodMonth;
+
+  String get progressLoadError;
+
+  String get trendTitle;
+
+  String get trendLast7;
+
+  String get trendLast30;
+
+  String get objectiveHeading;
+
+  String get objectiveNone;
+
+  String get objectiveHint;
+
+  String get completionHeading;
+
+  String completionSemantics(int percent);
+
+  String get completionNoData;
+
+  String get legendCompleted;
+
+  String get legendSnoozed;
+
+  String get legendNotFulfilled;
+
+  String get levelHeading;
+
+  String get levelBeginner;
+
+  String get levelConsistent;
+
+  String get levelDisciplined;
+
+  String get levelElite;
+
+  String pointsToNext(int points, String next);
+
+  String get streakHeading;
+
+  String daysCount(int n);
+
+  String bestStreak(int n);
+
+  String get insightsPeriod;
+
+  String get insightsLoadError;
+
+  String get insightsSummaryHeading;
+
+  String get insightsBestTimeHeading;
+
+  String get insightsNoDataTitle;
+
+  String get insightsNoDataMessage;
+
+  String get insightsPeak;
+
+  String get insightsTopHeading;
+
+  String get insightsTopEmpty;
+
+  /// One-letter weekday for the weekday toggles; [weekday] 1 = Monday.
+  String weekdayInitial(int weekday);
+
+  String get notificationBody;
+
+  String get splashSlogan;
+
+  String get welcomeTitle;
+
+  String get welcomeSubtitle;
+
+  String get welcomeStart;
+
+  String get onboardingSaveFailed;
+
+  String get onboardingLoadFailed;
+
+  String get onboardingBack;
+
+  String get onboardingFinish;
+
+  String get onboardingContinue;
+
+  String get stepProfileTitle;
+
+  String get stepProfileSubtitle;
+
+  String get stepProfileName;
+
+  String get stepProfileNameHint;
+
+  String get stepObjectiveTitle;
+
+  String get stepObjectiveSubtitle;
+
+  String get stepObjectiveLabel;
+
+  String get stepObjectiveHint;
+
+  String get stepDayWindowTitle;
+
+  String get stepDayWindowSubtitle;
+
+  String get stepDayWindowStart;
+
+  String get stepDayWindowEnd;
+
+  String get stepNotificationsTitle;
+
+  String get stepNotificationsSubtitle;
+
+  String get stepNotificationsSwitch;
+
+  String get stepNotificationsSwitchHint;
+
+  String get stepTtsSwitch;
+
+  String get stepTtsSwitchHint;
+
+  String get stepDefaultsTitle;
+
+  String get stepDefaultsSubtitle;
+
+  String get stepDefaultsSnooze;
+
+  String get stepDefaultsTolerance;
+
+  String get alarmOpenFailed;
+
+  String get alarmItsTimeFor;
+
+  String get alarmDone;
+
+  String alarmSnooze(int n);
+
+  String get alarmDecline;
+
+  String alarmTolerance(int n);
+
+  String get declineSheetTitle;
+
+  String get declineNoTime;
+
+  String get declineNotAvailable;
+
+  String get declineNoLongerNeeded;
+
+  String get declineForgot;
+
+  String get declineOther;
+
+  String get placeholderTitle;
+
+  String get placeholderMessage;
+
+  /// "14 DE AGOSTO" / "AUGUST 14" (alarm screen).
+  String dayAndMonthUpper(DateTime date);
 }
 
 class _AppLocalizationsDelegate

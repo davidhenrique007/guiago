@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/router/app_router.dart';
 import '../../../../core/utils/pt_date_labels.dart';
 import '../../../../design_system/design_system.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../application/alarm_ring_controller.dart';
 import '../../domain/decline_reason.dart';
 import '../widgets/decline_reason_sheet.dart';
@@ -44,7 +45,7 @@ class AlarmScreen extends ConsumerWidget {
         child: state.when(
           loading: () => const AppLoadingState(),
           error: (Object error, StackTrace stackTrace) => AppErrorState(
-            message: 'Não foi possível abrir o alarme.',
+            message: context.l10n.alarmOpenFailed,
             onRetry: () =>
                 ref.invalidate(alarmRingControllerProvider(occurrenceId)),
           ),
@@ -87,6 +88,7 @@ class _AlarmRingBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = context.l10n;
     final DateTime scheduledAt = uiState.occurrence.scheduledAt;
 
     return SingleChildScrollView(
@@ -104,7 +106,7 @@ class _AlarmRingBody extends StatelessWidget {
             const Center(child: _AlarmRing()),
             const SizedBox(height: AppSpacing.lg),
             Text(
-              'Está na hora de',
+              l10n.alarmItsTimeFor,
               style: AppTypography.bodyMedium,
               textAlign: TextAlign.center,
             ),
@@ -125,7 +127,7 @@ class _AlarmRingBody extends StatelessWidget {
             const SizedBox(height: AppSpacing.sm + 2),
             Text(
               '${PtDateLabels.time(scheduledAt)} · '
-              '${PtDateLabels.dayAndMonthUpper(scheduledAt)}',
+              '${l10n.dayAndMonthUpper(scheduledAt)}',
               style: AppTypography.mono.copyWith(
                 color: AppColors.textSecondary,
               ),
@@ -133,28 +135,27 @@ class _AlarmRingBody extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.xl),
             AppButton(
-              label: 'Concluída',
+              label: l10n.alarmDone,
               icon: Icons.check_rounded,
               onPressed: onComplete,
             ),
             const SizedBox(height: AppSpacing.sm + 3),
             AppButton(
-              label: 'Adiar ${uiState.task.defaultSnoozeMinutes} min',
+              label: l10n.alarmSnooze(uiState.task.defaultSnoozeMinutes),
               icon: Icons.schedule_outlined,
               variant: AppButtonVariant.caution,
               onPressed: onSnooze,
             ),
             const SizedBox(height: AppSpacing.sm + 3),
             AppButton(
-              label: 'Não vou fazer',
+              label: l10n.alarmDecline,
               icon: Icons.close_rounded,
               variant: AppButtonVariant.danger,
               onPressed: onDecline,
             ),
             const SizedBox(height: AppSpacing.lg),
             Text(
-              'Tempo de tolerância: '
-              '${uiState.occurrence.toleranceMinutes} min',
+              l10n.alarmTolerance(uiState.occurrence.toleranceMinutes),
               style: AppTypography.bodyMedium.copyWith(fontSize: 12),
               textAlign: TextAlign.center,
             ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../design_system/design_system.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/dashboard_period.dart';
 
 /// Segmented Hoje/Semana/Mês toggle. Built directly on Material
@@ -17,11 +18,12 @@ class DashboardPeriodSelector extends StatelessWidget {
   final DashboardPeriod selected;
   final ValueChanged<DashboardPeriod> onChanged;
 
-  static const Map<DashboardPeriod, String> _labels = {
-    DashboardPeriod.today: 'Hoje',
-    DashboardPeriod.week: 'Semana',
-    DashboardPeriod.month: 'Mês',
-  };
+  static String _label(AppLocalizations l10n, DashboardPeriod period) =>
+      switch (period) {
+        DashboardPeriod.today => l10n.segmentToday,
+        DashboardPeriod.week => l10n.periodWeek,
+        DashboardPeriod.month => l10n.periodMonth,
+      };
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +52,7 @@ class DashboardPeriodSelector extends StatelessWidget {
                 ),
                 alignment: Alignment.center,
                 child: Text(
-                  _labels[period]!,
+                  _label(context.l10n, period),
                   style: AppTypography.label.copyWith(
                     color: isSelected
                         ? AppColors.textPrimary

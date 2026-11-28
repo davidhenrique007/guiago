@@ -134,6 +134,7 @@ class ProfileScreen extends ConsumerWidget {
       context,
       ref,
       (Settings s) => s.copyWith(languageCode: language.code),
+      affectsAlarms: true,
     );
   }
 

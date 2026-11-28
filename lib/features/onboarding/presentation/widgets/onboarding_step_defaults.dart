@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../design_system/design_system.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../application/onboarding_controller.dart';
 import '../../domain/settings.dart';
 import 'onboarding_step_layout.dart';
@@ -17,13 +18,12 @@ class OnboardingStepDefaults extends ConsumerWidget {
         ref.read(onboardingControllerProvider.notifier);
 
     return OnboardingStepLayout(
-      title: 'Snooze e tolerância padrão',
-      subtitle: 'Usados quando uma tarefa não define os seus próprios '
-          'valores. Pode ajustar por tarefa mais tarde.',
+      title: context.l10n.stepDefaultsTitle,
+      subtitle: context.l10n.stepDefaultsSubtitle,
       child: Column(
         children: <Widget>[
           _MinutesStepper(
-            label: 'Snooze padrão',
+            label: context.l10n.stepDefaultsSnooze,
             minutes: settings.defaultSnoozeMinutes,
             min: 1,
             max: 60,
@@ -31,7 +31,7 @@ class OnboardingStepDefaults extends ConsumerWidget {
           ),
           const SizedBox(height: AppSpacing.md),
           _MinutesStepper(
-            label: 'Tolerância padrão',
+            label: context.l10n.stepDefaultsTolerance,
             minutes: settings.defaultToleranceMinutes,
             min: 1,
             max: 120,
@@ -71,7 +71,10 @@ class _MinutesStepper extends StatelessWidget {
               children: <Widget>[
                 Text(label, style: AppTypography.titleMedium),
                 const SizedBox(height: 2),
-                Text('$minutes min', style: AppTypography.bodyMedium),
+                Text(
+                  context.l10n.minutes(minutes),
+                  style: AppTypography.bodyMedium,
+                ),
               ],
             ),
           ),

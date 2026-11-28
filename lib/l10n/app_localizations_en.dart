@@ -354,4 +354,410 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get greetingEvening => 'Good evening';
+
+  @override
+  String get tasksTitle => 'Tasks';
+
+  @override
+  String get segmentToday => 'Today';
+
+  @override
+  String get segmentUpcoming => 'Upcoming';
+
+  @override
+  String get segmentCompleted => 'Completed';
+
+  @override
+  String get tasksLoadError => 'Could not load your tasks.';
+
+  @override
+  String get deleteTaskTitle => 'Delete task?';
+
+  @override
+  String deleteTaskMessage(String title) =>
+      'The task "$title" and its pending alarms will no longer '
+      'appear. Your history and score are kept.';
+
+  @override
+  String get actionDelete => 'Delete';
+
+  @override
+  String get actionEdit => 'Edit';
+
+  @override
+  String get deleteFailed => 'Could not delete.';
+
+  @override
+  String get emptyNoTasksTitle => 'No tasks yet';
+
+  @override
+  String get emptyNoTasksMessage =>
+      'Create your first task to start organising your day.';
+
+  @override
+  String get emptyTodayTitle => 'No tasks for today';
+
+  @override
+  String get emptyTodayMessage => 'All caught up. Enjoy the rest of your day.';
+
+  @override
+  String get emptyUpcomingTitle => 'No upcoming tasks';
+
+  @override
+  String get emptyUpcomingMessage => 'Tasks for the coming days appear here.';
+
+  @override
+  String get emptyCompletedTitle => 'Nothing completed yet';
+
+  @override
+  String get emptyCompletedMessage => 'Tasks you finish appear here.';
+
+  @override
+  String get editTask => 'Edit task';
+
+  @override
+  String get formTitleLabel => 'Title';
+
+  @override
+  String get formTitleHint => 'What do you need to do?';
+
+  @override
+  String get formDescriptionLabel => 'Description (optional)';
+
+  @override
+  String get formDescriptionHint => 'Extra details';
+
+  @override
+  String outsideWindowWarning(String window) =>
+      'Outside your day ($window). You can still save.';
+
+  @override
+  String get formRepeat => 'Repeat';
+
+  @override
+  String get formTitleRequired => 'Give the task a title.';
+
+  @override
+  String get formSaveFailed => 'Could not save the task.';
+
+  @override
+  String get formCreateFailed => 'Could not create the task.';
+
+  @override
+  String get formSaveChanges => 'Save changes';
+
+  @override
+  String get formSaveTask => 'Save task';
+
+  @override
+  String get homeLoadError => 'Could not load your Home.';
+
+  @override
+  String get updateFailed => 'Could not update.';
+
+  @override
+  String get homeProgressTitle => 'Today\'s progress';
+
+  @override
+  String homeProgressCaption(int done, int total) =>
+      '$done of $total completed';
+
+  @override
+  String get homeNothingScheduled => 'Nothing scheduled for today.';
+
+  @override
+  String get actionSnooze => 'Snooze';
+
+  @override
+  String get actionComplete => 'Complete';
+
+  @override
+  String get homeAllDone => 'All caught up for now.';
+
+  @override
+  String get homeNext => 'Next';
+
+  @override
+  String get homeEmptyTodayMessage =>
+      'Create a task in the Tasks tab to start organising your '
+      'day.';
+
+  @override
+  String get bannerTitle => 'Alarms may not ring';
+
+  @override
+  String get bannerBoth =>
+      'Turn on notifications and exact alarms so reminders ring '
+      'on time.';
+
+  @override
+  String get bannerNotifications =>
+      'Turn on notifications so reminders can appear.';
+
+  @override
+  String get bannerExact =>
+      'Turn on exact alarms so reminders ring at the right '
+      'time.';
+
+  @override
+  String get bannerOpenSettings => 'Open settings';
+
+  @override
+  String get progressTitle => 'My progress';
+
+  @override
+  String get periodWeek => 'Week';
+
+  @override
+  String get periodMonth => 'Month';
+
+  @override
+  String get progressLoadError => 'Could not load your progress.';
+
+  @override
+  String get trendTitle => 'Trend';
+
+  @override
+  String get trendLast7 => 'Last 7 days';
+
+  @override
+  String get trendLast30 => 'Last 30 days';
+
+  @override
+  String get objectiveHeading => 'OBJECTIVE';
+
+  @override
+  String get objectiveNone => 'No objective set yet.';
+
+  @override
+  String get objectiveHint => 'Set your objective in Profile.';
+
+  @override
+  String get completionHeading => 'COMPLETION RATE';
+
+  @override
+  String completionSemantics(int percent) => 'Completion rate $percent percent';
+
+  @override
+  String get completionNoData => 'Completion rate, no data';
+
+  @override
+  String get legendCompleted => 'Completed';
+
+  @override
+  String get legendSnoozed => 'Snoozed';
+
+  @override
+  String get legendNotFulfilled => 'Not completed';
+
+  @override
+  String get levelHeading => 'CURRENT LEVEL';
+
+  @override
+  String get levelBeginner => 'Beginner';
+
+  @override
+  String get levelConsistent => 'Consistent';
+
+  @override
+  String get levelDisciplined => 'Disciplined';
+
+  @override
+  String get levelElite => 'Elite';
+
+  @override
+  String pointsToNext(int points, String next) =>
+      "$points ${points == 1 ? 'point' : 'points'} to go to $next";
+
+  @override
+  String get streakHeading => 'STREAK';
+
+  @override
+  String daysCount(int n) => n == 1 ? '1 day' : '$n days';
+
+  @override
+  String bestStreak(int n) => 'Best streak: ${daysCount(n)}';
+
+  @override
+  String get insightsPeriod => 'Month · last 30 days';
+
+  @override
+  String get insightsLoadError => 'Could not load your insights.';
+
+  @override
+  String get insightsSummaryHeading => 'OVERALL SUMMARY';
+
+  @override
+  String get insightsBestTimeHeading => 'BEST TIME TO BE PRODUCTIVE';
+
+  @override
+  String get insightsNoDataTitle => 'Not enough data yet';
+
+  @override
+  String get insightsNoDataMessage =>
+      'Complete more tasks to find your best time.';
+
+  @override
+  String get insightsPeak => 'Productivity peak';
+
+  @override
+  String get insightsTopHeading => 'MOST COMPLETED TASKS';
+
+  @override
+  String get insightsTopEmpty => 'No completed tasks yet';
+
+  @override
+  String weekdayInitial(int weekday) => 'MTWTFSS'[weekday - 1];
+
+  @override
+  String get notificationBody => 'It is scheduled for now.';
+
+  @override
+  String get splashSlogan => 'Organize. Act. Advance.';
+
+  @override
+  String get welcomeTitle => 'Welcome to GuiaGo';
+
+  @override
+  String get welcomeSubtitle =>
+      'It is not just remembering what you need to do.\n'
+      'It is helping you actually do it.';
+
+  @override
+  String get welcomeStart => 'Get started';
+
+  @override
+  String get onboardingSaveFailed =>
+      'Could not save your preferences. Please try again.';
+
+  @override
+  String get onboardingLoadFailed => 'Could not load your preferences.';
+
+  @override
+  String get onboardingBack => 'Back';
+
+  @override
+  String get onboardingFinish => 'Finish';
+
+  @override
+  String get onboardingContinue => 'Continue';
+
+  @override
+  String get stepProfileTitle => 'What should we call you?';
+
+  @override
+  String get stepProfileSubtitle =>
+      'We will use this to personalise your experience.';
+
+  @override
+  String get stepProfileName => 'Name';
+
+  @override
+  String get stepProfileNameHint => 'Your name';
+
+  @override
+  String get stepObjectiveTitle => 'What is your main goal?';
+
+  @override
+  String get stepObjectiveSubtitle =>
+      'E.g. study every day, train 4 times a week, organise '
+      'work.';
+
+  @override
+  String get stepObjectiveLabel => 'Goal';
+
+  @override
+  String get stepObjectiveHint => 'What you want to achieve with GuiaGo';
+
+  @override
+  String get stepDayWindowTitle => 'What is your daily window?';
+
+  @override
+  String get stepDayWindowSubtitle =>
+      'GuiaGo only schedules alarms within these hours.';
+
+  @override
+  String get stepDayWindowStart => 'Start';
+
+  @override
+  String get stepDayWindowEnd => 'End';
+
+  @override
+  String get stepNotificationsTitle => 'How do you want to be notified?';
+
+  @override
+  String get stepNotificationsSubtitle =>
+      'You can change this later in settings.';
+
+  @override
+  String get stepNotificationsSwitch => 'Notifications';
+
+  @override
+  String get stepNotificationsSwitchHint => 'Task alarms and reminders';
+
+  @override
+  String get stepTtsSwitch => 'Voice reading (TTS)';
+
+  @override
+  String get stepTtsSwitchHint => 'GuiaGo reads the task aloud when it rings';
+
+  @override
+  String get stepDefaultsTitle => 'Default snooze and tolerance';
+
+  @override
+  String get stepDefaultsSubtitle =>
+      'Used when a task does not set its own values. You can '
+      'adjust per task later.';
+
+  @override
+  String get stepDefaultsSnooze => 'Default snooze';
+
+  @override
+  String get stepDefaultsTolerance => 'Default tolerance';
+
+  @override
+  String get alarmOpenFailed => 'Could not open the alarm.';
+
+  @override
+  String get alarmItsTimeFor => 'It is time for';
+
+  @override
+  String get alarmDone => 'Done';
+
+  @override
+  String alarmSnooze(int n) => 'Snooze $n min';
+
+  @override
+  String get alarmDecline => 'I will not do it';
+
+  @override
+  String alarmTolerance(int n) => 'Tolerance time: $n min';
+
+  @override
+  String get declineSheetTitle => 'Why will you not do this now?';
+
+  @override
+  String get declineNoTime => 'No time';
+
+  @override
+  String get declineNotAvailable => 'Not available';
+
+  @override
+  String get declineNoLongerNeeded => 'No longer needed';
+
+  @override
+  String get declineForgot => 'Forgot';
+
+  @override
+  String get declineOther => 'Other';
+
+  @override
+  String get placeholderTitle => 'Coming soon';
+
+  @override
+  String get placeholderMessage => 'This screen is being prepared.';
+
+  @override
+  String dayAndMonthUpper(DateTime date) =>
+      '${monthName(date.month).toUpperCase()} ${date.day}';
 }

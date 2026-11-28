@@ -8,14 +8,24 @@ import '../domain/tts_speaker.dart';
 /// alarm rings (master spec §4/§24: TTS is part of the alarm
 /// experience). The only file that imports `flutter_tts`.
 class TtsService implements TtsSpeaker {
-  TtsService({FlutterTts? tts}) : _tts = tts ?? FlutterTts();
+  TtsService({FlutterTts? tts, Future<String> Function()? languageCode})
+      : _tts = tts ?? FlutterTts(),
+        _languageCode = languageCode;
 
   final FlutterTts _tts;
+
+  /// Reads the app language ('pt' / 'en') at the moment of speaking.
+  final Future<String> Function()? _languageCode;
+
+  /// The TTS voice locale that goes with an app language code.
+  static String voiceLocale(String languageCode) =>
+      languageCode == 'en' ? 'en-US' : 'pt-PT';
 
   @override
   Future<Result<void>> speak(String text) async {
     try {
-      await _tts.setLanguage('pt-PT');
+      final String code = await _languageCode?.call() ?? 'pt';
+      await _tts.setLanguage(voiceLocale(code));
       await _tts.setSpeechRate(0.5);
       await _tts.speak(text);
       return const Success<void>(null);

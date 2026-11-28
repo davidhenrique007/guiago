@@ -7,6 +7,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../tasks/domain/occurrence_status.dart';
 import '../../../tasks/domain/recurrence_rule.dart';
 import '../../../tasks/domain/task_priority.dart';
+import '../../../tasks/presentation/task_labels.dart';
 import '../../data/calendar_providers.dart';
 import '../../domain/calendar_task_detail.dart';
 
@@ -26,30 +27,13 @@ abstract final class TaskDetailSheet {
   }
 
   static String statusLabel(AppLocalizations l10n, OccurrenceStatus status) =>
-      switch (status) {
-        OccurrenceStatus.scheduled => l10n.statusScheduled,
-        OccurrenceStatus.triggered => l10n.statusTriggered,
-        OccurrenceStatus.snoozed => l10n.statusSnoozed,
-        OccurrenceStatus.completed => l10n.statusCompleted,
-        OccurrenceStatus.declined => l10n.statusDeclined,
-        OccurrenceStatus.missed => l10n.statusMissed,
-        OccurrenceStatus.cancelled => l10n.statusCancelled,
-      };
+      TaskLabels.status(l10n, status);
 
   static String priorityLabel(AppLocalizations l10n, TaskPriority priority) =>
-      switch (priority) {
-        TaskPriority.low => l10n.priorityLow,
-        TaskPriority.medium => l10n.priorityMedium,
-        TaskPriority.high => l10n.priorityHigh,
-      };
+      TaskLabels.priority(l10n, priority);
 
   static String recurrenceLabel(AppLocalizations l10n, RecurrenceRule rule) =>
-      switch (rule) {
-        RecurrenceNone() => l10n.recurrenceNone,
-        RecurrenceDaily() => l10n.recurrenceDaily,
-        RecurrenceWeekly() => l10n.recurrenceWeekly,
-        RecurrenceCustomDays() => l10n.recurrenceCustom,
-      };
+      TaskLabels.recurrence(l10n, rule);
 }
 
 class _DetailBody extends ConsumerWidget {

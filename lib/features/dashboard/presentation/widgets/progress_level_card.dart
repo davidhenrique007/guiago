@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../design_system/design_system.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../performance/domain/level.dart';
 import '../../../performance/presentation/level_tier_label.dart';
 import '../../domain/dashboard_snapshot.dart';
@@ -15,6 +16,7 @@ class ProgressLevelCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = context.l10n;
     final LevelTier tier = snapshot.level?.tier ?? LevelTier.beginner;
     final LevelTier? next = snapshot.nextTier;
     final int? points = snapshot.pointsToNextTier;
@@ -24,7 +26,7 @@ class ProgressLevelCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Text('NÍVEL ATUAL', style: AppTypography.label),
+          Text(l10n.levelHeading, style: AppTypography.label),
           const SizedBox(height: AppSpacing.md),
           Row(
             children: <Widget>[
@@ -34,7 +36,10 @@ class ProgressLevelCard extends StatelessWidget {
                 color: AppColors.accent,
               ),
               const SizedBox(width: AppSpacing.sm + 2),
-              Text(tier.label, style: AppTypography.titleMedium),
+              Text(
+                LevelTierNames.localized(l10n, tier),
+                style: AppTypography.titleMedium,
+              ),
               const Spacer(),
               Text(
                 '${snapshot.score.total} pts',
@@ -49,8 +54,7 @@ class ProgressLevelCard extends StatelessWidget {
             AppProgress(value: progress),
             const SizedBox(height: AppSpacing.sm + 1),
             Text(
-              'Faltam $points ${points == 1 ? 'ponto' : 'pontos'} '
-              'para ${next.label}',
+              l10n.pointsToNext(points, LevelTierNames.localized(l10n, next)),
               style: AppTypography.bodyMedium,
             ),
           ],

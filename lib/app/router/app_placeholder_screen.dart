@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../design_system/design_system.dart';
+import '../../l10n/app_localizations.dart';
 
 /// Temporary body for a navigation destination whose real screen has
 /// not been built yet. Keeps every tab of the bottom bar reachable
@@ -23,8 +24,8 @@ class AppPlaceholderScreen extends StatelessWidget {
       appBar: AppBar(title: Text(title)),
       body: SafeArea(
         child: AppEmptyState(
-          title: 'Em breve',
-          message: 'Este ecrã está a ser preparado.',
+          title: context.l10n.placeholderTitle,
+          message: context.l10n.placeholderMessage,
           icon: icon,
         ),
       ),

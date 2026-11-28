@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../../../design_system/design_system.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../../tasks/presentation/task_labels.dart';
 import '../../domain/today_task_item.dart';
 import 'home_task_action_buttons.dart';
 
@@ -31,7 +33,7 @@ class HomeNextTaskCard extends StatelessWidget {
             const SizedBox(width: AppSpacing.sm),
             Expanded(
               child: Text(
-                'Tudo em dia por agora.',
+                context.l10n.homeAllDone,
                 style: AppTypography.bodyLarge,
               ),
             ),
@@ -48,7 +50,7 @@ class HomeNextTaskCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                Text('Próxima', style: AppTypography.label),
+                Text(context.l10n.homeNext, style: AppTypography.label),
                 const SizedBox(height: AppSpacing.xs),
                 Text(task.title, style: AppTypography.titleMedium),
                 const SizedBox(height: AppSpacing.xs),
@@ -65,7 +67,9 @@ class HomeNextTaskCard extends StatelessWidget {
               ],
             ),
           ),
-          AppBadge(label: task.priority.name),
+          AppBadge(
+            label: TaskLabels.priority(context.l10n, task.priority),
+          ),
         ],
       ),
     );

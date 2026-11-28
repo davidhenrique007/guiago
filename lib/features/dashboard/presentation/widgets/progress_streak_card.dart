@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../design_system/design_system.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/dashboard_snapshot.dart';
 
 /// "Streak": current streak and the best one ever. A missing
@@ -12,6 +13,7 @@ class ProgressStreakCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = context.l10n;
     final int current = snapshot.streak?.currentStreak ?? 0;
     final int longest = snapshot.streak?.longestStreak ?? 0;
 
@@ -19,7 +21,7 @@ class ProgressStreakCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Text('STREAK', style: AppTypography.label),
+          Text(l10n.streakHeading, style: AppTypography.label),
           const SizedBox(height: AppSpacing.md),
           Row(
             children: <Widget>[
@@ -33,12 +35,12 @@ class ProgressStreakCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   Text(
-                    '$current ${current == 1 ? 'dia' : 'dias'}',
+                    l10n.daysCount(current),
                     style: AppTypography.titleLarge,
                   ),
                   const SizedBox(height: 3),
                   Text(
-                    'Melhor streak: $longest ${longest == 1 ? 'dia' : 'dias'}',
+                    l10n.bestStreak(longest),
                     style: AppTypography.bodyMedium,
                   ),
                 ],

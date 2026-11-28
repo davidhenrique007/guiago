@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../design_system/design_system.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/recurrence_rule.dart';
 import 'task_create_selector_chip.dart';
 
@@ -17,18 +18,9 @@ class TaskCreateRecurrenceSelector extends StatelessWidget {
   final RecurrenceRule selected;
   final ValueChanged<RecurrenceRule> onChanged;
 
-  static const List<String> _weekdayLabels = <String>[
-    'S',
-    'T',
-    'Q',
-    'Q',
-    'S',
-    'S',
-    'D',
-  ];
-
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = context.l10n;
     final bool isCustomDays = selected is RecurrenceCustomDays;
     final Set<int> currentDays = isCustomDays
         ? (selected as RecurrenceCustomDays).weekdays
@@ -42,22 +34,22 @@ class TaskCreateRecurrenceSelector extends StatelessWidget {
           runSpacing: AppSpacing.sm,
           children: <Widget>[
             SelectorChip(
-              label: 'Nenhuma',
+              label: l10n.recurrenceNone,
               isSelected: selected is RecurrenceNone,
               onTap: () => onChanged(const RecurrenceRule.none()),
             ),
             SelectorChip(
-              label: 'Diária',
+              label: l10n.recurrenceDaily,
               isSelected: selected is RecurrenceDaily,
               onTap: () => onChanged(const RecurrenceRule.daily()),
             ),
             SelectorChip(
-              label: 'Semanal',
+              label: l10n.recurrenceWeekly,
               isSelected: selected is RecurrenceWeekly,
               onTap: () => onChanged(const RecurrenceRule.weekly()),
             ),
             SelectorChip(
-              label: 'Dias específicos',
+              label: l10n.recurrenceCustom,
               isSelected: isCustomDays,
               onTap: () => onChanged(
                 RecurrenceRule.customDays(
@@ -76,7 +68,7 @@ class TaskCreateRecurrenceSelector extends StatelessWidget {
             children: <Widget>[
               for (int weekday = 1; weekday <= 7; weekday++)
                 _DayToggle(
-                  label: _weekdayLabels[weekday - 1],
+                  label: l10n.weekdayInitial(weekday),
                   isSelected: currentDays.contains(weekday),
                   onTap: () {
                     final Set<int> updated = Set<int>.of(currentDays);

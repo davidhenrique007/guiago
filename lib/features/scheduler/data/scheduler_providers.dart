@@ -33,6 +33,7 @@ final Provider<SchedulerEngine> schedulerEngineProvider =
     alarmRepository: ref.watch(alarmRepositoryProvider),
     occurrenceRepository: ref.watch(taskOccurrenceRepositoryProvider),
     taskRepository: ref.watch(taskRepositoryProvider),
+    preferences: ref.watch(alarmPreferencesSourceProvider),
   );
 });
 

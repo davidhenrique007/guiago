@@ -92,8 +92,19 @@ Telemóvel: ____________  Android: ____  Build: `flutter run --release`
 - [ ] Fechar e abrir a app: o idioma fica.
 - [ ] Voltar a Português: tudo volta.
 - [ ] O seletor de horas (Início/Fim do dia) aparece no idioma escolhido.
-- [ ] Esperado em português mesmo em English (ainda por migrar): Tarefas e
-      formulário, alarme, Progresso, Insights, onboarding, notificações.
+- [ ] Em English: Tarefas (lista, formulário, seletores), Início, Progresso e
+      Insights também mudam.
+- [ ] Em English (K2b): ecrã do alarme ("It is time for", "Snooze 10 min",
+      data "AUGUST 14"), motivos de recusa e corpo da notificação
+      ("It is scheduled for now.").
+- [ ] Voz (TTS) em English: a tarefa é lida com voz inglesa (precisa de uma voz
+      en-US instalada no telemóvel).
+- [ ] Mudar o idioma com um alarme já agendado: a notificação seguinte já vem
+      no idioma novo.
+- [ ] Onboarding (instalação limpa): aparece em português; para o ver em English,
+      mudar o idioma no Perfil e repetir a primeira execução.
+- [ ] Esperado em português mesmo em English: título/descrição das tarefas,
+      nome do canal nas definições do Android.
 
 ## 10. Foto de perfil (Fase 9, Lote P)
 - [ ] Perfil → tocar no círculo: Tirar foto / Escolher da galeria.
@@ -136,7 +147,6 @@ Em cada linha, anotar Passou / Falhou / Modelo e versão do Android.
 - Os 3 sons GuiaGo são tons simples gerados (substituíveis: ver `NotificationSound`).
 - O alarme é uma notificação (ADR-008): não abre sozinho sobre o ecrã bloqueado.
 - Rotinas ligadas a objetivos ficam pós-MVP.
-- Idioma: Tarefas e formulário, alarme, Progresso, Insights, onboarding,
-  notificações e voz (TTS) ainda estão só em português.
+
 - A foto de perfil fica só no telemóvel (cópia na pasta da app); não há cópia
   de segurança nem sincronização.

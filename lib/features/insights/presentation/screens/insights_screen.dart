@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../design_system/design_system.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../dashboard/application/dashboard_controller.dart';
 import '../../../dashboard/domain/dashboard_period.dart';
 import '../../../dashboard/domain/dashboard_snapshot.dart';
@@ -38,7 +39,10 @@ class InsightsScreen extends ConsumerWidget {
       appBar: AppBar(
         backgroundColor: AppColors.background,
         elevation: 0,
-        title: Text('Insights', style: AppTypography.titleLarge),
+        title: Text(
+          context.l10n.profileInsightsTitle,
+          style: AppTypography.titleLarge,
+        ),
       ),
       body: SafeArea(
         child: RefreshIndicator(
@@ -52,7 +56,7 @@ class InsightsScreen extends ConsumerWidget {
             padding: const EdgeInsets.all(AppSpacing.md),
             children: <Widget>[
               Text(
-                'Mês · últimos 30 dias',
+                context.l10n.insightsPeriod,
                 style: AppTypography.bodyMedium,
               ),
               const SizedBox(height: AppSpacing.md),
@@ -78,7 +82,7 @@ class InsightsScreen extends ConsumerWidget {
                     padding:
                         const EdgeInsets.symmetric(vertical: AppSpacing.xxl),
                     child: AppErrorState(
-                      message: 'Não foi possível carregar os insights.',
+                      message: context.l10n.insightsLoadError,
                       onRetry: refresh,
                     ),
                   ),

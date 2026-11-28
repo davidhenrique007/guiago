@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/router/app_router.dart';
 import '../../../../design_system/design_system.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../application/onboarding_controller.dart';
 import '../../domain/settings.dart';
 
@@ -59,7 +60,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
               Text('GuiaGo', style: AppTypography.displayLarge),
               const SizedBox(height: AppSpacing.xs),
               Text(
-                'Organize. Aja. Avance.',
+                context.l10n.splashSlogan,
                 style: AppTypography.bodyMedium,
               ),
             ],

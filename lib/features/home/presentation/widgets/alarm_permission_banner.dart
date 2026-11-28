@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../../../../design_system/design_system.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../scheduler/data/alarm_permission_providers.dart';
 import '../../../scheduler/domain/alarm_permission_checker.dart';
 
@@ -40,15 +41,17 @@ class _AlarmPermissionBannerState extends ConsumerState<AlarmPermissionBanner>
     }
   }
 
-  static String _message(AlarmPermissionStatus status) {
+  static String _message(
+    AppLocalizations l10n,
+    AlarmPermissionStatus status,
+  ) {
     if (!status.notificationsGranted && !status.exactAlarmsGranted) {
-      return 'Activa as notificações e os alarmes exactos para os '
-          'lembretes tocarem à hora.';
+      return l10n.bannerBoth;
     }
     if (!status.notificationsGranted) {
-      return 'Activa as notificações para os lembretes aparecerem.';
+      return l10n.bannerNotifications;
     }
-    return 'Activa os alarmes exactos para os lembretes tocarem à hora certa.';
+    return l10n.bannerExact;
   }
 
   Future<void> _openSettings() async {
@@ -81,14 +84,17 @@ class _AlarmPermissionBannerState extends ConsumerState<AlarmPermissionBanner>
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   Text(
-                    'Os alarmes podem não tocar',
+                    context.l10n.bannerTitle,
                     style: AppTypography.titleMedium,
                   ),
                   const SizedBox(height: AppSpacing.xs),
-                  Text(_message(status), style: AppTypography.bodyMedium),
+                  Text(
+                    _message(context.l10n, status),
+                    style: AppTypography.bodyMedium,
+                  ),
                   const SizedBox(height: AppSpacing.md),
                   AppButton(
-                    label: 'Abrir definições',
+                    label: context.l10n.bannerOpenSettings,
                     variant: AppButtonVariant.secondary,
                     onPressed: _openSettings,
                   ),

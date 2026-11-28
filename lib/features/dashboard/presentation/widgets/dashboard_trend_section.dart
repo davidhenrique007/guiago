@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../design_system/design_system.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/dashboard_period.dart';
 import '../../domain/dashboard_snapshot.dart';
 
@@ -11,11 +12,12 @@ class DashboardTrendSection extends StatelessWidget {
 
   final DashboardSnapshot snapshot;
 
-  static const Map<DashboardPeriod, String> _captions = {
-    DashboardPeriod.today: 'Hoje',
-    DashboardPeriod.week: 'Últimos 7 dias',
-    DashboardPeriod.month: 'Últimos 30 dias',
-  };
+  static String _caption(AppLocalizations l10n, DashboardPeriod period) =>
+      switch (period) {
+        DashboardPeriod.today => l10n.segmentToday,
+        DashboardPeriod.week => l10n.trendLast7,
+        DashboardPeriod.month => l10n.trendLast30,
+      };
 
   @override
   Widget build(BuildContext context) {
@@ -27,9 +29,12 @@ class DashboardTrendSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Tendência', style: AppTypography.titleMedium),
+          Text(context.l10n.trendTitle, style: AppTypography.titleMedium),
           const SizedBox(height: AppSpacing.xs / 2),
-          Text(_captions[snapshot.period]!, style: AppTypography.bodyMedium),
+          Text(
+            _caption(context.l10n, snapshot.period),
+            style: AppTypography.bodyMedium,
+          ),
           const SizedBox(height: AppSpacing.md),
           AppTrendChart(values: values),
         ],

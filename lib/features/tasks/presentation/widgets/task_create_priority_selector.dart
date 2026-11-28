@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../design_system/design_system.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/task_priority.dart';
 import 'task_create_selector_chip.dart';
 
@@ -16,10 +17,11 @@ class TaskCreatePrioritySelector extends StatelessWidget {
   final TaskPriority selected;
   final ValueChanged<TaskPriority> onChanged;
 
-  static String _label(TaskPriority priority) => switch (priority) {
-        TaskPriority.low => 'Baixa',
-        TaskPriority.medium => 'Média',
-        TaskPriority.high => 'Alta',
+  static String _label(AppLocalizations l10n, TaskPriority priority) =>
+      switch (priority) {
+        TaskPriority.low => l10n.priorityLow,
+        TaskPriority.medium => l10n.priorityMedium,
+        TaskPriority.high => l10n.priorityHigh,
       };
 
   @override
@@ -30,7 +32,7 @@ class TaskCreatePrioritySelector extends StatelessWidget {
       children: <Widget>[
         for (final TaskPriority priority in TaskPriority.values)
           SelectorChip(
-            label: _label(priority),
+            label: _label(context.l10n, priority),
             isSelected: priority == selected,
             onTap: () => onChanged(priority),
           ),

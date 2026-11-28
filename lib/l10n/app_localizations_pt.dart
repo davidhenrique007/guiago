@@ -356,4 +356,417 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get greetingEvening => 'Boa noite';
+
+  @override
+  String get tasksTitle => 'Tarefas';
+
+  @override
+  String get segmentToday => 'Hoje';
+
+  @override
+  String get segmentUpcoming => 'Próximas';
+
+  @override
+  String get segmentCompleted => 'Concluídas';
+
+  @override
+  String get tasksLoadError => 'Não foi possível carregar as tarefas.';
+
+  @override
+  String get deleteTaskTitle => 'Apagar tarefa?';
+
+  @override
+  String deleteTaskMessage(String title) =>
+      'A tarefa "$title" e os seus alarmes pendentes deixam de '
+      'aparecer. O teu histórico e pontuação mantêm-se.';
+
+  @override
+  String get actionDelete => 'Apagar';
+
+  @override
+  String get actionEdit => 'Editar';
+
+  @override
+  String get deleteFailed => 'Não foi possível apagar.';
+
+  @override
+  String get emptyNoTasksTitle => 'Ainda sem tarefas';
+
+  @override
+  String get emptyNoTasksMessage =>
+      'Cria a tua primeira tarefa para começares a organizar o '
+      'teu dia.';
+
+  @override
+  String get emptyTodayTitle => 'Sem tarefas para hoje';
+
+  @override
+  String get emptyTodayMessage => 'Tudo em dia. Aproveita o resto do dia.';
+
+  @override
+  String get emptyUpcomingTitle => 'Sem tarefas próximas';
+
+  @override
+  String get emptyUpcomingMessage =>
+      'As tarefas dos próximos dias aparecem aqui.';
+
+  @override
+  String get emptyCompletedTitle => 'Nada concluído ainda';
+
+  @override
+  String get emptyCompletedMessage =>
+      'As tarefas que resolveres aparecem aqui.';
+
+  @override
+  String get editTask => 'Editar tarefa';
+
+  @override
+  String get formTitleLabel => 'Título';
+
+  @override
+  String get formTitleHint => 'O que precisas de fazer?';
+
+  @override
+  String get formDescriptionLabel => 'Descrição (opcional)';
+
+  @override
+  String get formDescriptionHint => 'Detalhes extra';
+
+  @override
+  String outsideWindowWarning(String window) =>
+      'Fora do teu dia ($window). Podes guardar na mesma.';
+
+  @override
+  String get formRepeat => 'Repetição';
+
+  @override
+  String get formTitleRequired => 'Dá um título à tarefa.';
+
+  @override
+  String get formSaveFailed => 'Não foi possível guardar a tarefa.';
+
+  @override
+  String get formCreateFailed => 'Não foi possível criar a tarefa.';
+
+  @override
+  String get formSaveChanges => 'Guardar alterações';
+
+  @override
+  String get formSaveTask => 'Guardar tarefa';
+
+  @override
+  String get homeLoadError => 'Não foi possível carregar a tua Home.';
+
+  @override
+  String get updateFailed => 'Não foi possível atualizar.';
+
+  @override
+  String get homeProgressTitle => 'Progresso de hoje';
+
+  @override
+  String homeProgressCaption(int done, int total) =>
+      '$done de $total concluídas';
+
+  @override
+  String get homeNothingScheduled => 'Nada agendado para hoje.';
+
+  @override
+  String get actionSnooze => 'Adiar';
+
+  @override
+  String get actionComplete => 'Concluir';
+
+  @override
+  String get homeAllDone => 'Tudo em dia por agora.';
+
+  @override
+  String get homeNext => 'Próxima';
+
+  @override
+  String get homeEmptyTodayMessage =>
+      'Cria uma tarefa na aba Tarefas para começares a '
+      'organizar o teu dia.';
+
+  @override
+  String get bannerTitle => 'Os alarmes podem não tocar';
+
+  @override
+  String get bannerBoth =>
+      'Activa as notificações e os alarmes exactos para os '
+      'lembretes tocarem à hora.';
+
+  @override
+  String get bannerNotifications =>
+      'Activa as notificações para os lembretes aparecerem.';
+
+  @override
+  String get bannerExact =>
+      'Activa os alarmes exactos para os lembretes tocarem à '
+      'hora certa.';
+
+  @override
+  String get bannerOpenSettings => 'Abrir definições';
+
+  @override
+  String get progressTitle => 'Meu progresso';
+
+  @override
+  String get periodWeek => 'Semana';
+
+  @override
+  String get periodMonth => 'Mês';
+
+  @override
+  String get progressLoadError => 'Não foi possível carregar o progresso.';
+
+  @override
+  String get trendTitle => 'Tendência';
+
+  @override
+  String get trendLast7 => 'Últimos 7 dias';
+
+  @override
+  String get trendLast30 => 'Últimos 30 dias';
+
+  @override
+  String get objectiveHeading => 'OBJETIVO';
+
+  @override
+  String get objectiveNone => 'Ainda sem objetivo definido.';
+
+  @override
+  String get objectiveHint => 'Define o teu objetivo no Perfil.';
+
+  @override
+  String get completionHeading => 'TAXA DE CUMPRIMENTO';
+
+  @override
+  String completionSemantics(int percent) =>
+      'Taxa de cumprimento $percent por cento';
+
+  @override
+  String get completionNoData => 'Taxa de cumprimento sem dados';
+
+  @override
+  String get legendCompleted => 'Concluídas';
+
+  @override
+  String get legendSnoozed => 'Com snooze';
+
+  @override
+  String get legendNotFulfilled => 'Não cumpridas';
+
+  @override
+  String get levelHeading => 'NÍVEL ATUAL';
+
+  @override
+  String get levelBeginner => 'Iniciante';
+
+  @override
+  String get levelConsistent => 'Consistente';
+
+  @override
+  String get levelDisciplined => 'Disciplinado';
+
+  @override
+  String get levelElite => 'Elite';
+
+  @override
+  String pointsToNext(int points, String next) =>
+      "Faltam $points ${points == 1 ? 'ponto' : 'pontos'} para $next";
+
+  @override
+  String get streakHeading => 'STREAK';
+
+  @override
+  String daysCount(int n) => n == 1 ? '1 dia' : '$n dias';
+
+  @override
+  String bestStreak(int n) => 'Melhor streak: ${daysCount(n)}';
+
+  @override
+  String get insightsPeriod => 'Mês · últimos 30 dias';
+
+  @override
+  String get insightsLoadError => 'Não foi possível carregar os insights.';
+
+  @override
+  String get insightsSummaryHeading => 'RESUMO GERAL';
+
+  @override
+  String get insightsBestTimeHeading => 'MELHOR HORÁRIO PARA PRODUTIVIDADE';
+
+  @override
+  String get insightsNoDataTitle => 'Ainda sem dados suficientes';
+
+  @override
+  String get insightsNoDataMessage =>
+      'Conclui mais tarefas para descobrir o teu melhor '
+      'horário.';
+
+  @override
+  String get insightsPeak => 'Pico de produtividade';
+
+  @override
+  String get insightsTopHeading => 'TAREFAS MAIS CONCLUÍDAS';
+
+  @override
+  String get insightsTopEmpty => 'Ainda sem tarefas concluídas';
+
+  @override
+  String weekdayInitial(int weekday) => 'STQQSSD'[weekday - 1];
+
+  @override
+  String get notificationBody => 'Está agendado para agora.';
+
+  @override
+  String get splashSlogan => 'Organize. Aja. Avance.';
+
+  @override
+  String get welcomeTitle => 'Bem-vindo ao GuiaGo';
+
+  @override
+  String get welcomeSubtitle => 'Não é só lembrar o que precisa fazer.\n'
+      'É ajudar a realmente fazer.';
+
+  @override
+  String get welcomeStart => 'Começar';
+
+  @override
+  String get onboardingSaveFailed =>
+      'Não foi possível guardar as suas preferências. Tente '
+      'novamente.';
+
+  @override
+  String get onboardingLoadFailed =>
+      'Não foi possível carregar as suas preferências.';
+
+  @override
+  String get onboardingBack => 'Voltar';
+
+  @override
+  String get onboardingFinish => 'Concluir';
+
+  @override
+  String get onboardingContinue => 'Continuar';
+
+  @override
+  String get stepProfileTitle => 'Como quer ser chamado?';
+
+  @override
+  String get stepProfileSubtitle =>
+      'Vamos usar isto para personalizar a sua experiência.';
+
+  @override
+  String get stepProfileName => 'Nome';
+
+  @override
+  String get stepProfileNameHint => 'O seu nome';
+
+  @override
+  String get stepObjectiveTitle => 'Qual é o seu objetivo principal?';
+
+  @override
+  String get stepObjectiveSubtitle =>
+      'Ex: estudar todos os dias, treinar 4x por semana, '
+      'organizar o trabalho.';
+
+  @override
+  String get stepObjectiveLabel => 'Objetivo';
+
+  @override
+  String get stepObjectiveHint => 'O que quer alcançar com o GuiaGo';
+
+  @override
+  String get stepDayWindowTitle => 'Qual é a sua janela do dia?';
+
+  @override
+  String get stepDayWindowSubtitle =>
+      'O GuiaGo só agenda alarmes dentro deste horário.';
+
+  @override
+  String get stepDayWindowStart => 'Início';
+
+  @override
+  String get stepDayWindowEnd => 'Fim';
+
+  @override
+  String get stepNotificationsTitle => 'Como quer ser avisado?';
+
+  @override
+  String get stepNotificationsSubtitle =>
+      'Pode alterar isto mais tarde nas definições.';
+
+  @override
+  String get stepNotificationsSwitch => 'Notificações';
+
+  @override
+  String get stepNotificationsSwitchHint => 'Alarmes e lembretes de tarefas';
+
+  @override
+  String get stepTtsSwitch => 'Leitura por voz (TTS)';
+
+  @override
+  String get stepTtsSwitchHint =>
+      'O GuiaGo lê a tarefa em voz alta ao disparar';
+
+  @override
+  String get stepDefaultsTitle => 'Snooze e tolerância padrão';
+
+  @override
+  String get stepDefaultsSubtitle =>
+      'Usados quando uma tarefa não define os seus próprios '
+      'valores. Pode ajustar por tarefa mais tarde.';
+
+  @override
+  String get stepDefaultsSnooze => 'Snooze padrão';
+
+  @override
+  String get stepDefaultsTolerance => 'Tolerância padrão';
+
+  @override
+  String get alarmOpenFailed => 'Não foi possível abrir o alarme.';
+
+  @override
+  String get alarmItsTimeFor => 'Está na hora de';
+
+  @override
+  String get alarmDone => 'Concluída';
+
+  @override
+  String alarmSnooze(int n) => 'Adiar $n min';
+
+  @override
+  String get alarmDecline => 'Não vou fazer';
+
+  @override
+  String alarmTolerance(int n) => 'Tempo de tolerância: $n min';
+
+  @override
+  String get declineSheetTitle => 'Porque não vai fazer isto agora?';
+
+  @override
+  String get declineNoTime => 'Sem tempo';
+
+  @override
+  String get declineNotAvailable => 'Não disponível';
+
+  @override
+  String get declineNoLongerNeeded => 'Não é mais necessário';
+
+  @override
+  String get declineForgot => 'Esqueci';
+
+  @override
+  String get declineOther => 'Outro';
+
+  @override
+  String get placeholderTitle => 'Em breve';
+
+  @override
+  String get placeholderMessage => 'Este ecrã está a ser preparado.';
+
+  @override
+  String dayAndMonthUpper(DateTime date) =>
+      '${date.day} DE ${monthName(date.month).toUpperCase()}';
 }

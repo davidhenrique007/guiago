@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/refresh_task_views.dart';
 import '../../../../app/router/app_router.dart';
 import '../../../../design_system/design_system.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../scheduler/data/scheduler_providers.dart';
 import '../../application/tasks_controller.dart';
 import '../../application/tasks_view_state.dart';
@@ -56,10 +57,9 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
   Future<void> _confirmAndRemove(TaskListItem item) async {
     final bool? confirmed = await AppDialog.show(
       context,
-      title: 'Apagar tarefa?',
-      message: 'A tarefa "${item.title}" e os seus alarmes pendentes '
-          'deixam de aparecer. O teu histórico e pontuação mantêm-se.',
-      confirmLabel: 'Apagar',
+      title: context.l10n.deleteTaskTitle,
+      message: context.l10n.deleteTaskMessage(item.title),
+      confirmLabel: context.l10n.actionDelete,
     );
     if (confirmed != true || !mounted) return;
 
@@ -70,7 +70,7 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            result.failureOrNull?.message ?? 'Não foi possível apagar.',
+            result.failureOrNull?.message ?? context.l10n.deleteFailed,
           ),
         ),
       );
@@ -89,11 +89,11 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
       appBar: AppBar(
         backgroundColor: AppColors.background,
         elevation: 0,
-        title: Text('Tarefas', style: AppTypography.titleLarge),
+        title: Text(context.l10n.tasksTitle, style: AppTypography.titleLarge),
       ),
       floatingActionButton: FloatingActionButton(
         backgroundColor: AppColors.primary,
-        tooltip: 'Nova tarefa',
+        tooltip: context.l10n.newTask,
         onPressed: _createTask,
         child: Icon(Icons.add, color: AppColors.textOnPrimary),
       ),
@@ -121,7 +121,7 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
                     padding:
                         const EdgeInsets.symmetric(vertical: AppSpacing.xxl),
                     child: AppErrorState(
-                      message: 'Não foi possível carregar as tarefas.',
+                      message: context.l10n.tasksLoadError,
                       onRetry: () =>
                           ref.read(tasksControllerProvider.notifier).refresh(),
                     ),

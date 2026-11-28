@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/router/app_router.dart';
 import '../../../../design_system/design_system.dart';
+import '../../../../l10n/app_localizations.dart';
 
 /// First screen a new user sees. Its only job is to set the tone
 /// (calm, disciplined, premium — §7) and lead into onboarding.
@@ -26,14 +27,13 @@ class WelcomeScreen extends StatelessWidget {
               ),
               const SizedBox(height: AppSpacing.lg),
               Text(
-                'Bem-vindo ao GuiaGo',
+                context.l10n.welcomeTitle,
                 textAlign: TextAlign.center,
                 style: AppTypography.displayLarge,
               ),
               const SizedBox(height: AppSpacing.sm),
               Text(
-                'Não é só lembrar o que precisa fazer.\n'
-                'É ajudar a realmente fazer.',
+                context.l10n.welcomeSubtitle,
                 textAlign: TextAlign.center,
                 style: AppTypography.bodyLarge.copyWith(
                   color: AppColors.textSecondary,
@@ -41,7 +41,7 @@ class WelcomeScreen extends StatelessWidget {
               ),
               const Spacer(flex: 3),
               AppButton(
-                label: 'Começar',
+                label: context.l10n.welcomeStart,
                 onPressed: () => context.go(AppRoutes.onboarding),
               ),
               const SizedBox(height: AppSpacing.md),

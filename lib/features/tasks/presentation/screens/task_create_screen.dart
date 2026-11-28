@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../design_system/design_system.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../onboarding/application/settings_controller.dart';
 import '../../../onboarding/domain/day_window.dart';
 import '../../../onboarding/domain/settings.dart';
@@ -124,7 +125,7 @@ class _TaskCreateScreenState extends ConsumerState<TaskCreateScreen> {
       setState(() {
         _isLoading = false;
         _loadFailed = true;
-        _errorMessage = 'Não foi possível carregar a tarefa.';
+        _errorMessage = context.l10n.detailLoadError;
       });
       return;
     }
@@ -199,7 +200,7 @@ class _TaskCreateScreenState extends ConsumerState<TaskCreateScreen> {
   Future<void> _submit() async {
     final String title = _titleController.text.trim();
     if (title.isEmpty) {
-      setState(() => _errorMessage = 'Dá um título à tarefa.');
+      setState(() => _errorMessage = context.l10n.formTitleRequired);
       return;
     }
 
@@ -241,8 +242,8 @@ class _TaskCreateScreenState extends ConsumerState<TaskCreateScreen> {
         _isSaving = false;
         _errorMessage = result.failureOrNull?.message ??
             (_isEditing
-                ? 'Não foi possível guardar a tarefa.'
-                : 'Não foi possível criar a tarefa.');
+                ? context.l10n.formSaveFailed
+                : context.l10n.formCreateFailed);
       });
       return;
     }
@@ -271,7 +272,10 @@ class _TaskCreateScreenState extends ConsumerState<TaskCreateScreen> {
         appBar: AppBar(
           backgroundColor: AppColors.background,
           elevation: 0,
-          title: Text('Editar tarefa', style: AppTypography.titleLarge),
+          title: Text(
+            context.l10n.editTask,
+            style: AppTypography.titleLarge,
+          ),
         ),
         body: const AppLoadingState(),
       );
@@ -287,7 +291,7 @@ class _TaskCreateScreenState extends ConsumerState<TaskCreateScreen> {
         backgroundColor: AppColors.background,
         elevation: 0,
         title: Text(
-          _isEditing ? 'Editar tarefa' : 'Nova tarefa',
+          _isEditing ? context.l10n.editTask : context.l10n.newTask,
           style: AppTypography.titleLarge,
         ),
       ),
@@ -296,20 +300,20 @@ class _TaskCreateScreenState extends ConsumerState<TaskCreateScreen> {
           padding: const EdgeInsets.all(AppSpacing.md),
           children: <Widget>[
             AppTextField(
-              label: 'Título',
-              hint: 'O que precisas de fazer?',
+              label: context.l10n.formTitleLabel,
+              hint: context.l10n.formTitleHint,
               autofocus: true,
               controller: _titleController,
             ),
             const SizedBox(height: AppSpacing.md),
             AppTextField(
-              label: 'Descrição (opcional)',
-              hint: 'Detalhes extra',
+              label: context.l10n.formDescriptionLabel,
+              hint: context.l10n.formDescriptionHint,
               controller: _descriptionController,
             ),
             if (_canEditTime) ...<Widget>[
               const SizedBox(height: AppSpacing.lg),
-              Text('Quando', style: AppTypography.titleMedium),
+              Text(context.l10n.detailWhen, style: AppTypography.titleMedium),
               const SizedBox(height: AppSpacing.sm),
               Row(
                 children: <Widget>[
@@ -334,8 +338,7 @@ class _TaskCreateScreenState extends ConsumerState<TaskCreateScreen> {
                   .contains(_time.hour * 60 + _time.minute)) ...<Widget>[
                 const SizedBox(height: AppSpacing.sm),
                 Text(
-                  'Fora do teu dia (${dayWindow.label}). '
-                  'Podes guardar na mesma.',
+                  context.l10n.outsideWindowWarning(dayWindow.label),
                   style: AppTypography.bodyMedium.copyWith(
                     color: AppColors.warning,
                   ),
@@ -343,7 +346,10 @@ class _TaskCreateScreenState extends ConsumerState<TaskCreateScreen> {
               ],
             ],
             const SizedBox(height: AppSpacing.lg),
-            Text('Prioridade', style: AppTypography.titleMedium),
+            Text(
+              context.l10n.detailPriority,
+              style: AppTypography.titleMedium,
+            ),
             const SizedBox(height: AppSpacing.sm),
             TaskCreatePrioritySelector(
               selected: _priority,
@@ -351,7 +357,7 @@ class _TaskCreateScreenState extends ConsumerState<TaskCreateScreen> {
                   setState(() => _priority = priority),
             ),
             const SizedBox(height: AppSpacing.lg),
-            Text('Repetição', style: AppTypography.titleMedium),
+            Text(context.l10n.formRepeat, style: AppTypography.titleMedium),
             const SizedBox(height: AppSpacing.sm),
             TaskCreateRecurrenceSelector(
               selected: _recurrence,
@@ -359,7 +365,10 @@ class _TaskCreateScreenState extends ConsumerState<TaskCreateScreen> {
                   setState(() => _recurrence = rule),
             ),
             const SizedBox(height: AppSpacing.lg),
-            Text('Tolerância', style: AppTypography.titleMedium),
+            Text(
+              context.l10n.detailTolerance,
+              style: AppTypography.titleMedium,
+            ),
             const SizedBox(height: AppSpacing.sm),
             TaskCreateMinutesSelector(
               options: TaskCreateOptions.including(
@@ -371,7 +380,7 @@ class _TaskCreateScreenState extends ConsumerState<TaskCreateScreen> {
                   setState(() => _toleranceMinutes = minutes),
             ),
             const SizedBox(height: AppSpacing.lg),
-            Text('Snooze padrão', style: AppTypography.titleMedium),
+            Text(context.l10n.rowSnooze, style: AppTypography.titleMedium),
             const SizedBox(height: AppSpacing.sm),
             TaskCreateMinutesSelector(
               options: TaskCreateOptions.including(
@@ -393,7 +402,9 @@ class _TaskCreateScreenState extends ConsumerState<TaskCreateScreen> {
             ],
             const SizedBox(height: AppSpacing.xl),
             AppButton(
-              label: _isEditing ? 'Guardar alterações' : 'Guardar tarefa',
+              label: _isEditing
+                  ? context.l10n.formSaveChanges
+                  : context.l10n.formSaveTask,
               onPressed: (_isSaving || _loadFailed) ? null : _submit,
               isLoading: _isSaving,
             ),

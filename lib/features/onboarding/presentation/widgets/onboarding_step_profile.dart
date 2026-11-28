@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../design_system/design_system.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../application/onboarding_controller.dart';
 import '../../domain/settings.dart';
 import 'onboarding_step_layout.dart';
@@ -29,11 +30,11 @@ class _OnboardingStepProfileState extends ConsumerState<OnboardingStepProfile> {
   @override
   Widget build(BuildContext context) {
     return OnboardingStepLayout(
-      title: 'Como quer ser chamado?',
-      subtitle: 'Vamos usar isto para personalizar a sua experiência.',
+      title: context.l10n.stepProfileTitle,
+      subtitle: context.l10n.stepProfileSubtitle,
       child: AppTextField(
-        label: 'Nome',
-        hint: 'O seu nome',
+        label: context.l10n.stepProfileName,
+        hint: context.l10n.stepProfileNameHint,
         autofocus: true,
         controller: _controller,
         onChanged: (String value) => ref

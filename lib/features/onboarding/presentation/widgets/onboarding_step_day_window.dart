@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../design_system/design_system.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../application/onboarding_controller.dart';
 import '../../domain/settings.dart';
 import 'onboarding_step_layout.dart';
@@ -40,13 +41,13 @@ class OnboardingStepDayWindow extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return OnboardingStepLayout(
-      title: 'Qual é a sua janela do dia?',
-      subtitle: 'O GuiaGo só agenda alarmes dentro deste horário.',
+      title: context.l10n.stepDayWindowTitle,
+      subtitle: context.l10n.stepDayWindowSubtitle,
       child: Row(
         children: <Widget>[
           Expanded(
             child: _TimeTile(
-              label: 'Início',
+              label: context.l10n.stepDayWindowStart,
               value: settings.dayStartLabel,
               onTap: () => _pickTime(context, ref, isStart: true),
             ),
@@ -54,7 +55,7 @@ class OnboardingStepDayWindow extends ConsumerWidget {
           const SizedBox(width: AppSpacing.md),
           Expanded(
             child: _TimeTile(
-              label: 'Fim',
+              label: context.l10n.stepDayWindowEnd,
               value: settings.dayEndLabel,
               onTap: () => _pickTime(context, ref, isStart: false),
             ),

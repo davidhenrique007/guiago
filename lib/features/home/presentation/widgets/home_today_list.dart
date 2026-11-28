@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../../../../design_system/design_system.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../tasks/domain/occurrence_status.dart';
 import '../../../tasks/domain/task_priority.dart';
+import '../../../tasks/presentation/task_labels.dart';
 import '../../domain/today_task_item.dart';
 import 'home_task_action_buttons.dart';
 
@@ -24,10 +26,9 @@ class HomeTodayList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (items.isEmpty) {
-      return const AppEmptyState(
-        title: 'Sem tarefas para hoje',
-        message:
-            'Cria uma tarefa na aba Tarefas para começares a organizar o teu dia.',
+      return AppEmptyState(
+        title: context.l10n.emptyTodayTitle,
+        message: context.l10n.homeEmptyTodayMessage,
         icon: Icons.event_available_outlined,
       );
     }
@@ -60,7 +61,7 @@ class _TodayTaskTile extends StatelessWidget {
     return AppTaskCard(
       time: _timeLabel(item.scheduledAt),
       title: item.title,
-      statusLabel: _statusLabel(item.status),
+      statusLabel: TaskLabels.status(context.l10n, item.status),
       tone: _tone(item),
     );
   }
@@ -79,14 +80,4 @@ class _TodayTaskTile extends StatelessWidget {
     final String m = dateTime.minute.toString().padLeft(2, '0');
     return '$h:$m';
   }
-
-  static String _statusLabel(OccurrenceStatus status) => switch (status) {
-        OccurrenceStatus.scheduled => 'Agendada',
-        OccurrenceStatus.triggered => 'Em curso',
-        OccurrenceStatus.snoozed => 'Adiada',
-        OccurrenceStatus.completed => 'Concluída',
-        OccurrenceStatus.declined => 'Recusada',
-        OccurrenceStatus.missed => 'Perdida',
-        OccurrenceStatus.cancelled => 'Cancelada',
-      };
 }

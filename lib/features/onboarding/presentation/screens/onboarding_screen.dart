@@ -6,6 +6,7 @@ import '../../../../app/router/app_router.dart';
 import '../../../../core/errors/failures.dart';
 import '../../../../core/result/result.dart';
 import '../../../../design_system/design_system.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../application/onboarding_controller.dart';
 import '../../domain/settings.dart';
 import '../widgets/onboarding_step_day_window.dart';
@@ -70,10 +71,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       failure: (Failure failure) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: const Text(
-              'Não foi possível guardar as suas preferências. '
-              'Tente novamente.',
-            ),
+            content: Text(context.l10n.onboardingSaveFailed),
             backgroundColor: AppColors.error,
           ),
         );
@@ -92,7 +90,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         child: onboardingState.when(
           loading: () => const AppLoadingState(),
           error: (Object error, StackTrace stackTrace) => AppErrorState(
-            message: 'Não foi possível carregar as suas preferências.',
+            message: context.l10n.onboardingLoadFailed,
             onRetry: () => ref.invalidate(onboardingControllerProvider),
           ),
           data: (Settings settings) => _OnboardingFlowBody(
@@ -170,7 +168,7 @@ class _OnboardingFlowBody extends StatelessWidget {
               if (onBack != null) ...<Widget>[
                 Expanded(
                   child: AppButton(
-                    label: 'Voltar',
+                    label: context.l10n.onboardingBack,
                     variant: AppButtonVariant.secondary,
                     onPressed: isSaving ? null : onBack,
                   ),
@@ -180,7 +178,9 @@ class _OnboardingFlowBody extends StatelessWidget {
               Expanded(
                 flex: onBack != null ? 1 : 2,
                 child: AppButton(
-                  label: isLastStep ? 'Concluir' : 'Continuar',
+                  label: isLastStep
+                      ? context.l10n.onboardingFinish
+                      : context.l10n.onboardingContinue,
                   isLoading: isSaving,
                   onPressed: isSaving ? null : onNext,
                 ),

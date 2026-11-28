@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../design_system/design_system.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../dashboard/domain/dashboard_snapshot.dart';
 
 /// "Resumo geral": the same counters as the Progresso ring card, for
@@ -16,21 +17,24 @@ class InsightsSummaryCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Text('RESUMO GERAL', style: AppTypography.label),
+          Text(
+            context.l10n.insightsSummaryHeading,
+            style: AppTypography.label,
+          ),
           const SizedBox(height: AppSpacing.md),
           Row(
             children: <Widget>[
               Expanded(
                 child: _StatBlock(
                   value: snapshot.performance.completedCount,
-                  label: 'Concluídas',
+                  label: context.l10n.legendCompleted,
                 ),
               ),
               const SizedBox(width: AppSpacing.sm + 2),
               Expanded(
                 child: _StatBlock(
                   value: snapshot.performance.snoozedCount,
-                  label: 'Com snooze',
+                  label: context.l10n.legendSnoozed,
                 ),
               ),
               const SizedBox(width: AppSpacing.sm + 2),
@@ -38,7 +42,7 @@ class InsightsSummaryCard extends StatelessWidget {
                 child: _StatBlock(
                   value: snapshot.performance.missedCount +
                       snapshot.performance.declinedCount,
-                  label: 'Não cumpridas',
+                  label: context.l10n.legendNotFulfilled,
                 ),
               ),
             ],

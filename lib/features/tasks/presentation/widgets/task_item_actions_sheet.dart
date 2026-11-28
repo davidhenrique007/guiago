@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../design_system/design_system.dart';
+import '../../../../l10n/app_localizations.dart';
 
 /// What the user can do with a pending task from the Tasks tab.
 enum TaskItemAction { edit, remove }
@@ -28,7 +29,10 @@ abstract final class TaskItemActionsSheet {
                   Icons.edit_outlined,
                   color: AppColors.textPrimary,
                 ),
-                title: Text('Editar', style: AppTypography.bodyLarge),
+                title: Text(
+                  sheetContext.l10n.actionEdit,
+                  style: AppTypography.bodyLarge,
+                ),
                 onTap: () =>
                     Navigator.of(sheetContext).pop(TaskItemAction.edit),
               ),
@@ -38,7 +42,7 @@ abstract final class TaskItemActionsSheet {
                   color: AppColors.error,
                 ),
                 title: Text(
-                  'Apagar',
+                  sheetContext.l10n.actionDelete,
                   style: AppTypography.bodyLarge.copyWith(
                     color: AppColors.error,
                   ),

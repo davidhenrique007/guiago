@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../app/refresh_task_views.dart';
 import '../../../../core/result/result.dart';
 import '../../../../design_system/design_system.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../application/home_controller.dart';
 import '../../application/home_task_actions.dart';
 import '../../data/home_providers.dart';
@@ -70,7 +71,10 @@ class HomeScreen extends ConsumerWidget {
                         ),
                       ),
                       const SizedBox(height: AppSpacing.lg),
-                      Text('Hoje', style: AppTypography.titleMedium),
+                      Text(
+                        context.l10n.segmentToday,
+                        style: AppTypography.titleMedium,
+                      ),
                       const SizedBox(height: AppSpacing.sm),
                       HomeTodayList(
                         items: value.todayTasks,
@@ -92,7 +96,7 @@ class HomeScreen extends ConsumerWidget {
                       vertical: AppSpacing.xxl,
                     ),
                     child: AppErrorState(
-                      message: 'Não foi possível carregar a tua Home.',
+                      message: context.l10n.homeLoadError,
                       onRetry: () =>
                           ref.read(homeControllerProvider.notifier).refresh(),
                     ),
@@ -122,7 +126,7 @@ class HomeScreen extends ConsumerWidget {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            result.failureOrNull?.message ?? 'Não foi possível atualizar.',
+            result.failureOrNull?.message ?? context.l10n.updateFailed,
           ),
         ),
       );

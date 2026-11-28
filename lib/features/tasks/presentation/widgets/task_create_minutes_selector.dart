@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../design_system/design_system.dart';
+import '../../../../l10n/app_localizations.dart';
 import 'task_create_selector_chip.dart';
 
 /// A row of "N min" chips (tolerância, snooze padrão).
@@ -24,7 +25,7 @@ class TaskCreateMinutesSelector extends StatelessWidget {
       children: <Widget>[
         for (final int minutes in options)
           SelectorChip(
-            label: '$minutes min',
+            label: context.l10n.minutes(minutes),
             isSelected: minutes == selected,
             onTap: () => onChanged(minutes),
           ),

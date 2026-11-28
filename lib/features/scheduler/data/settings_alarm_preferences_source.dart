@@ -17,6 +17,7 @@ class SettingsAlarmPreferencesSource implements AlarmPreferencesSource {
       notificationsEnabled: settings.notificationsEnabled,
       sound: NotificationSound.fromKey(settings.notificationSound),
       vibrationEnabled: settings.vibrationEnabled,
+      languageCode: settings.languageCode,
     );
   }
 }

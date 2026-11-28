@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../design_system/design_system.dart';
+import '../../../../l10n/app_localizations.dart';
 import 'tasks_segment_bar.dart';
 
 /// Empty state of one Tasks segment. When the user has no task at all
@@ -22,37 +23,37 @@ class TasksEmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = context.l10n;
     if (!hasAnyTask) {
       return Column(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          const AppEmptyState(
-            title: 'Ainda sem tarefas',
-            message:
-                'Cria a tua primeira tarefa para começares a organizar o teu dia.',
+          AppEmptyState(
+            title: l10n.emptyNoTasksTitle,
+            message: l10n.emptyNoTasksMessage,
             icon: Icons.checklist_rtl_outlined,
           ),
           SizedBox(
             width: 260,
-            child: AppButton(label: 'Nova tarefa', onPressed: onCreate),
+            child: AppButton(label: l10n.newTask, onPressed: onCreate),
           ),
         ],
       );
     }
     return switch (segment) {
-      TasksSegment.today => const AppEmptyState(
-          title: 'Sem tarefas para hoje',
-          message: 'Tudo em dia. Aproveita o resto do dia.',
+      TasksSegment.today => AppEmptyState(
+          title: l10n.emptyTodayTitle,
+          message: l10n.emptyTodayMessage,
           icon: Icons.event_available_outlined,
         ),
-      TasksSegment.upcoming => const AppEmptyState(
-          title: 'Sem tarefas próximas',
-          message: 'As tarefas dos próximos dias aparecem aqui.',
+      TasksSegment.upcoming => AppEmptyState(
+          title: l10n.emptyUpcomingTitle,
+          message: l10n.emptyUpcomingMessage,
           icon: Icons.upcoming_outlined,
         ),
-      TasksSegment.completed => const AppEmptyState(
-          title: 'Nada concluído ainda',
-          message: 'As tarefas que resolveres aparecem aqui.',
+      TasksSegment.completed => AppEmptyState(
+          title: l10n.emptyCompletedTitle,
+          message: l10n.emptyCompletedMessage,
           icon: Icons.task_alt_outlined,
         ),
     };

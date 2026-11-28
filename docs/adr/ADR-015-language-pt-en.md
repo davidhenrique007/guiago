@@ -31,9 +31,18 @@ escritos à mão nos widgets, em português.
 ## Âmbito do Lote K
 Migrado: Perfil (todos os ecrãs e folhas), barra de navegação, Calendário
 (Dia/Mês/Ano, detalhe da tarefa), saudação do Início.
-**Ainda em português** (próximo lote, mesmo mecanismo): Tarefas e formulário,
-ecrã do alarme, Progresso, Insights, onboarding, mensagens do Início, TTS e
-texto das notificações.
+K2a acrescentou: Tarefas e formulário, Início, Progresso e Insights.
+K2b acrescentou: onboarding (boas-vindas, splash, 5 passos), ecrã do alarme,
+motivos de recusa, ecrã "Em breve", voz (TTS) e texto das notificações.
+
+**TTS e notificações** não têm `BuildContext`: `AlarmPreferences.languageCode`
+(lido das definições) escolhe o idioma. O `TtsService` fala com a voz
+`pt-PT` ou `en-US`; o `SchedulerEngine` escreve o corpo da notificação no
+idioma escolhido. Mudar o idioma no Perfil volta a armar os alarmes já
+agendados (`AlarmPreferencesApplier`) para o texto novo valer logo.
+
+**Fica em português**: o título da tarefa e a descrição (texto do utilizador),
+o nome dos canais Android e o texto da notificação de teste de som.
 
 ## Consequências
 - Adicionar um texto = uma entrada na classe abstrata + PT + EN.

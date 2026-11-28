@@ -655,3 +655,38 @@ K (idioma PT/EN), P (foto de perfil).
 - Limitações conhecidas atualizadas (idioma parcial, foto só local).
 - Base de dados: v5 → v9 (`notification_sound`, `vibration_enabled`,
   `theme_mode`, `language_code`, `photo_path`), todas com migração.
+
+## [Unreleased] — Fase 9, Lote K2a (idioma: Tarefas, Início, Progresso, Insights)
+
+### Changed
+- Tarefas (lista, estados vazios, ações, formulário de criar/editar, seletores
+  de prioridade/repetição/minutos), Início (progresso, próxima tarefa, lista,
+  aviso de permissões), Progresso (taxa, nível, streak, tendência, objetivo) e
+  Insights passam a usar `context.l10n` (PT/EN).
+- `TaskLabels` (estados, prioridades, repetições) e `LevelTierNames` partilham
+  os nomes traduzidos; `TaskDetailSheet.*Label` delegam em `TaskLabels`.
+- O selo de prioridade do Início mostra "Alta/Média/Baixa" em vez de `high`.
+
+### Known gaps
+- Ainda em português: onboarding, ecrã do alarme, motivos de recusa, voz (TTS)
+  e texto das notificações (Lote K2b).
+
+## [Unreleased] — Fase 9, Lote K2b (idioma: onboarding, alarme, voz, notificações)
+
+### Added
+- `AppLocalizations.dayAndMonthUpper` ("14 DE AGOSTO" / "AUGUST 14").
+- `DeclineReasonLabels.localized` (motivos de recusa PT/EN).
+- `AlarmPreferences.languageCode`; `TtsService.voiceLocale` (`pt-PT` / `en-US`).
+- Perfil: ícone à esquerda de cada linha das definições.
+
+### Changed
+- Boas-vindas, splash, os 5 passos do onboarding, ecrã do alarme, folha de
+  motivos de recusa e ecrã "Em breve" usam `context.l10n` (PT/EN).
+- A voz (TTS) fala com a voz do idioma escolhido.
+- O corpo da notificação agendada segue o idioma escolhido
+  (`SchedulerEngine` recebe `AlarmPreferencesSource` opcional).
+- Mudar o idioma no Perfil volta a armar os alarmes já agendados.
+
+### Known gaps
+- Título/descrição das tarefas (texto do utilizador), nomes dos canais Android
+  e texto da notificação de teste de som continuam em português.

@@ -53,6 +53,12 @@ void main() {
         (pt.detailEditHint, en.detailEditHint),
         (pt.greetingMorning, en.greetingMorning),
         (pt.photoTitle, en.photoTitle),
+        (pt.tasksTitle, en.tasksTitle),
+        (pt.homeProgressTitle, en.homeProgressTitle),
+        (pt.progressTitle, en.progressTitle),
+        (pt.insightsPeak, en.insightsPeak),
+        (pt.bannerTitle, en.bannerTitle),
+        (pt.levelBeginner, en.levelBeginner),
         (pt.photoGallery, en.photoGallery),
         (pt.photoRemove, en.photoRemove),
       ];
@@ -77,6 +83,41 @@ void main() {
       expect(pt.taskCount(4), '4 tarefas');
       expect(en.taskCount(1), '1 task');
       expect(en.taskCount(4), '4 tasks');
+    });
+  });
+
+  group('counted texts', () {
+    test('days and best streak', () {
+      expect(pt.daysCount(1), '1 dia');
+      expect(pt.daysCount(3), '3 dias');
+      expect(en.daysCount(1), '1 day');
+      expect(en.daysCount(3), '3 days');
+      expect(en.bestStreak(2), 'Best streak: 2 days');
+      expect(pt.bestStreak(1), 'Melhor streak: 1 dia');
+    });
+
+    test('points to the next level', () {
+      expect(pt.pointsToNext(1, 'Elite'), 'Faltam 1 ponto para Elite');
+      expect(pt.pointsToNext(5, 'Elite'), 'Faltam 5 pontos para Elite');
+      expect(en.pointsToNext(1, 'Elite'), '1 point to go to Elite');
+      expect(en.pointsToNext(5, 'Elite'), '5 points to go to Elite');
+    });
+
+    test('home caption and form warning', () {
+      expect(pt.homeProgressCaption(2, 5), '2 de 5 concluídas');
+      expect(en.homeProgressCaption(2, 5), '2 of 5 completed');
+      expect(en.outsideWindowWarning('07:00–22:00'), contains('07:00–22:00'));
+    });
+
+    test('weekday initials', () {
+      expect(
+        <String>[for (int d = 1; d <= 7; d++) pt.weekdayInitial(d)].join(),
+        'STQQSSD',
+      );
+      expect(
+        <String>[for (int d = 1; d <= 7; d++) en.weekdayInitial(d)].join(),
+        'MTWTFSS',
+      );
     });
   });
 

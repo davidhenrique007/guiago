@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../app/theme/app_palette.dart';
 import '../../../../design_system/design_system.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/dashboard_snapshot.dart';
 
 /// "Taxa de cumprimento": a ring with the completion percentage and
@@ -17,6 +18,7 @@ class ProgressCompletionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = context.l10n;
     final bool hasData = !snapshot.performance.isEmpty;
     final double rate = hasData ? snapshot.performance.completionRate : 0;
     final int notFulfilled =
@@ -26,14 +28,14 @@ class ProgressCompletionCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Text('TAXA DE CUMPRIMENTO', style: AppTypography.label),
+          Text(l10n.completionHeading, style: AppTypography.label),
           const SizedBox(height: AppSpacing.md),
           Row(
             children: <Widget>[
               Semantics(
                 label: hasData
-                    ? 'Taxa de cumprimento ${(rate * 100).round()} por cento'
-                    : 'Taxa de cumprimento sem dados',
+                    ? l10n.completionSemantics((rate * 100).round())
+                    : l10n.completionNoData,
                 excludeSemantics: true,
                 child: SizedBox(
                   width: 88,
@@ -59,19 +61,19 @@ class ProgressCompletionCard extends StatelessWidget {
                   children: <Widget>[
                     _LegendRow(
                       color: AppColors.primary,
-                      label: 'Concluídas',
+                      label: l10n.legendCompleted,
                       value: snapshot.performance.completedCount,
                     ),
                     const SizedBox(height: AppSpacing.sm + 1),
                     _LegendRow(
                       color: AppColors.accent,
-                      label: 'Com snooze',
+                      label: l10n.legendSnoozed,
                       value: snapshot.performance.snoozedCount,
                     ),
                     const SizedBox(height: AppSpacing.sm + 1),
                     _LegendRow(
                       color: AppColors.error,
-                      label: 'Não cumpridas',
+                      label: l10n.legendNotFulfilled,
                       value: notFulfilled,
                     ),
                   ],

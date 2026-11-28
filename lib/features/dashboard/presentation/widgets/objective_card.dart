@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../design_system/design_system.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../onboarding/application/settings_controller.dart';
 import '../../../onboarding/domain/settings.dart';
 
@@ -20,21 +21,22 @@ class ObjectiveCard extends ConsumerWidget {
     // Pattern-matching, not `.when()` (see DashboardScreen). While the
     // settings load, or if they fail, the card simply is not shown.
     return switch (settingsAsync) {
-      AsyncData<Settings>(:final value) => _card(value.mainObjective.trim()),
+      AsyncData<Settings>(:final value) =>
+        _card(context, value.mainObjective.trim()),
       _ => const SizedBox.shrink(),
     };
   }
 
-  Widget _card(String objective) {
+  Widget _card(BuildContext context, String objective) {
     final bool hasObjective = objective.isNotEmpty;
     return AppCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Text('OBJETIVO', style: AppTypography.label),
+          Text(context.l10n.objectiveHeading, style: AppTypography.label),
           const SizedBox(height: AppSpacing.sm),
           Text(
-            hasObjective ? objective : 'Ainda sem objetivo definido.',
+            hasObjective ? objective : context.l10n.objectiveNone,
             style: hasObjective
                 ? AppTypography.titleMedium
                 : AppTypography.bodyMedium,
@@ -42,7 +44,7 @@ class ObjectiveCard extends ConsumerWidget {
           if (!hasObjective) ...<Widget>[
             const SizedBox(height: AppSpacing.xs),
             Text(
-              'Define o teu objetivo no Perfil.',
+              context.l10n.objectiveHint,
               style: AppTypography.bodyMedium,
             ),
           ],

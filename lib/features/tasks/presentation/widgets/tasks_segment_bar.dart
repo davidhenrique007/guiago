@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../design_system/design_system.dart';
+import '../../../../l10n/app_localizations.dart';
 import 'task_create_selector_chip.dart';
 
 /// The three lists of the Tasks tab.
@@ -12,6 +13,13 @@ enum TasksSegment {
   const TasksSegment(this.label);
 
   final String label;
+
+  /// The segment's name in the language of [l10n].
+  String localized(AppLocalizations l10n) => switch (this) {
+        TasksSegment.today => l10n.segmentToday,
+        TasksSegment.upcoming => l10n.segmentUpcoming,
+        TasksSegment.completed => l10n.segmentCompleted,
+      };
 }
 
 /// Pill selector for [TasksSegment], reusing the shared [SelectorChip]
@@ -34,7 +42,7 @@ class TasksSegmentBar extends StatelessWidget {
       children: <Widget>[
         for (final TasksSegment segment in TasksSegment.values)
           SelectorChip(
-            label: segment.label,
+            label: segment.localized(context.l10n),
             isSelected: segment == selected,
             onTap: () => onSelected(segment),
           ),
