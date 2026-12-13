@@ -268,9 +268,9 @@ class _TaskCreateScreenState extends ConsumerState<TaskCreateScreen> {
   Widget build(BuildContext context) {
     if (_isLoading) {
       return Scaffold(
-        backgroundColor: AppColors.background,
+        backgroundColor: Colors.transparent,
         appBar: AppBar(
-          backgroundColor: AppColors.background,
+          backgroundColor: Colors.transparent,
           elevation: 0,
           title: Text(
             context.l10n.editTask,
@@ -286,9 +286,9 @@ class _TaskCreateScreenState extends ConsumerState<TaskCreateScreen> {
     final int snooze = _snoozeMinutes ?? settings.defaultSnoozeMinutes;
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: Colors.transparent,
       appBar: AppBar(
-        backgroundColor: AppColors.background,
+        backgroundColor: Colors.transparent,
         elevation: 0,
         title: Text(
           _isEditing ? context.l10n.editTask : context.l10n.newTask,
@@ -440,7 +440,14 @@ class _PickerTile extends StatelessWidget {
         children: <Widget>[
           Icon(icon, size: 18, color: AppColors.textSecondary),
           const SizedBox(width: AppSpacing.xs),
-          Text(label, style: AppTypography.bodyMedium),
+          Expanded(
+            child: Text(
+              label,
+              style: AppTypography.bodyMedium,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
         ],
       ),
     );

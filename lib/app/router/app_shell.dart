@@ -57,7 +57,7 @@ class AppShell extends StatelessWidget {
     );
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: Colors.transparent,
       body: ShellSwipeDetector(
         currentIndex: navigationShell.currentIndex,
         itemCount: items.length,

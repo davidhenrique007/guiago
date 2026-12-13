@@ -70,8 +70,8 @@ class CalendarService {
     );
   }
 
-  /// Per-day task counts for the month that contains [month].
-  /// One range query, no task lookups: only the counts are needed.
+  /// Per-day task counts (and how many are completed) for the month that
+  /// contains [month]. One range query, no task lookups.
   Future<Result<CalendarMonthSnapshot>> loadMonth(DateTime month) async {
     final DateTime monthStart = DateTime(month.year, month.month);
     final DateTime monthEnd = DateTime(month.year, month.month + 1)
@@ -84,6 +84,7 @@ class CalendarService {
     }
 
     final Map<int, int> counts = <int, int>{};
+    final Map<int, int> completed = <int, int>{};
     for (final TaskOccurrence occurrence in result.valueOrNull!) {
       if (occurrence.status == OccurrenceStatus.cancelled) continue;
       counts.update(
@@ -91,9 +92,20 @@ class CalendarService {
         (int value) => value + 1,
         ifAbsent: () => 1,
       );
+      if (occurrence.status == OccurrenceStatus.completed) {
+        completed.update(
+          occurrence.scheduledAt.day,
+          (int value) => value + 1,
+          ifAbsent: () => 1,
+        );
+      }
     }
     return Success<CalendarMonthSnapshot>(
-      CalendarMonthSnapshot(month: monthStart, taskCountByDay: counts),
+      CalendarMonthSnapshot(
+        month: monthStart,
+        taskCountByDay: counts,
+        completedCountByDay: completed,
+      ),
     );
   }
 

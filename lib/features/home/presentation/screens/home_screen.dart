@@ -5,12 +5,15 @@ import '../../../../app/refresh_task_views.dart';
 import '../../../../core/result/result.dart';
 import '../../../../design_system/design_system.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../onboarding/application/settings_controller.dart';
+import '../../../onboarding/domain/settings.dart';
 import '../../application/home_controller.dart';
 import '../../application/home_task_actions.dart';
 import '../../data/home_providers.dart';
 import '../../domain/home_snapshot.dart';
 import '../widgets/alarm_permission_banner.dart';
 import '../widgets/home_greeting.dart';
+import '../widgets/home_insights_section.dart';
 import '../widgets/home_next_task_card.dart';
 import '../widgets/home_progress_card.dart';
 import '../widgets/home_today_list.dart';
@@ -27,10 +30,15 @@ class HomeScreen extends ConsumerWidget {
       homeControllerProvider,
     );
 
+    final String photoPath = switch (ref.watch(settingsControllerProvider)) {
+      AsyncData<Settings>(:final value) => value.photoPath,
+      _ => '',
+    };
+
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: Colors.transparent,
       appBar: AppBar(
-        backgroundColor: AppColors.background,
+        backgroundColor: Colors.transparent,
         elevation: 0,
       ),
       body: SafeArea(
@@ -53,6 +61,7 @@ class HomeScreen extends ConsumerWidget {
                       HomeGreeting(
                         userName: value.userName,
                         today: value.today,
+                        photoPath: photoPath,
                       ),
                       const SizedBox(height: AppSpacing.lg),
                       HomeProgressCard(snapshot: value),
@@ -89,6 +98,8 @@ class HomeScreen extends ConsumerWidget {
                           (HomeTaskActions a) => a.snooze(id),
                         ),
                       ),
+                      const SizedBox(height: AppSpacing.lg),
+                      const HomeInsightsSection(),
                     ],
                   ),
                 AsyncError<HomeSnapshot>() => Padding(

@@ -40,7 +40,7 @@ class AlarmScreen extends ConsumerWidget {
     );
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: Colors.transparent,
       body: SafeArea(
         child: state.when(
           loading: () => const AppLoadingState(),

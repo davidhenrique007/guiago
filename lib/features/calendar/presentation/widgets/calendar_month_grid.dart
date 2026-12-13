@@ -13,6 +13,7 @@ class CalendarMonthGrid extends StatelessWidget {
     required this.onSelected,
     required this.onPreviousMonth,
     required this.onNextMonth,
+    this.completedCountByDay = const <int, int>{},
     super.key,
   });
 
@@ -21,6 +22,10 @@ class CalendarMonthGrid extends StatelessWidget {
 
   /// Keyed by day of month; days without tasks may be absent.
   final Map<int, int> taskCountByDay;
+
+  /// How many of each day's tasks are completed (green dots); a day
+  /// with something still pending shows amber dots.
+  final Map<int, int> completedCountByDay;
   final ValueChanged<DateTime> onSelected;
   final VoidCallback onPreviousMonth;
   final VoidCallback onNextMonth;
@@ -117,6 +122,7 @@ class CalendarMonthGrid extends StatelessWidget {
     return _MonthDay(
       day: day,
       count: taskCountByDay[dayNumber] ?? 0,
+      completed: completedCountByDay[dayNumber] ?? 0,
       isSelected: dayNumber == selectedDay.day,
       isToday:
           day.year == now.year && day.month == now.month && day.day == now.day,
@@ -125,22 +131,46 @@ class CalendarMonthGrid extends StatelessWidget {
   }
 }
 
+/// Up to three dots: one per task, so a busy day looks busier. Green
+/// when everything that day is done, amber while something is pending.
 class _MonthDay extends StatelessWidget {
   const _MonthDay({
     required this.day,
     required this.count,
+    required this.completed,
     required this.isSelected,
     required this.isToday,
     required this.onTap,
   });
 
   static const double height = 44;
+  static const int maxDots = 3;
 
   final DateTime day;
   final int count;
+  final int completed;
   final bool isSelected;
   final bool isToday;
   final VoidCallback onTap;
+
+  Widget _dots() {
+    if (count == 0) return const SizedBox(height: 5);
+    final Color color = isSelected
+        ? AppColors.textOnPrimary
+        : (completed >= count ? AppColors.success : AppColors.accent);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        for (int i = 0; i < count.clamp(1, maxDots); i++)
+          Container(
+            width: 5,
+            height: 5,
+            margin: const EdgeInsets.symmetric(horizontal: 1),
+            decoration: BoxDecoration(shape: BoxShape.circle, color: color),
+          ),
+      ],
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -179,18 +209,7 @@ class _MonthDay extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 2),
-              Container(
-                width: 5,
-                height: 5,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: count == 0
-                      ? Colors.transparent
-                      : (isSelected
-                          ? AppColors.textOnPrimary
-                          : AppColors.accent),
-                ),
-              ),
+              _dots(),
             ],
           ),
         ),

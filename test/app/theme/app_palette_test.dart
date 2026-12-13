@@ -37,8 +37,8 @@ void main() {
       AppPalette.use(Brightness.light);
       AppPalette.use(Brightness.dark);
 
-      expect(AppColors.primary, const Color(0xFF2FBF83));
-      expect(AppColors.background, const Color(0xFF0A100D));
+      expect(AppColors.primary, const Color(0xFF16D6A0));
+      expect(AppColors.background, const Color(0xFF061126));
     });
   });
 

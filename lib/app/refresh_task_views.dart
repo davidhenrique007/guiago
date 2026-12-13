@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../features/achievements/application/achievements_controller.dart';
 import '../features/calendar/application/calendar_controller.dart';
 import '../features/calendar/application/calendar_month_controller.dart';
 import '../features/calendar/application/calendar_year_controller.dart';
@@ -20,5 +21,6 @@ void refreshTaskViews(WidgetRef ref) {
   ref.invalidate(calendarMonthControllerProvider);
   ref.invalidate(calendarYearControllerProvider);
   ref.invalidate(dashboardControllerProvider);
+  ref.invalidate(achievementsControllerProvider);
   ref.invalidate(insightsControllerProvider);
 }

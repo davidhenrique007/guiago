@@ -150,3 +150,50 @@ Em cada linha, anotar Passou / Falhou / Modelo e versão do Android.
 
 - A foto de perfil fica só no telemóvel (cópia na pasta da app); não há cópia
   de segurança nem sincronização.
+
+## 12. Fundo animado (Lote 1 do redesign)
+- [ ] Ondas azuis/verdes, brilhos e partículas movem-se devagar atrás de
+      Início, Tarefas, Calendário, Progresso e Perfil.
+- [ ] Cartões, textos, botões e listas NÃO se mexem.
+- [ ] Definições do Android → Acessibilidade → Remover animações: o fundo fica
+      parado.
+- [ ] Com a app em segundo plano e ao voltar: retoma sem erros.
+- [ ] Tema claro: efeito discreto, texto legível.
+- [ ] Android modesto: rolar listas sem falhas de fluidez; bateria sem consumo
+      anormal numa sessão de 10 min.
+
+## 13. Início e Tarefas (Lote 2 do redesign)
+- [ ] Início: anel com a percentagem certa (concluídas / agendadas hoje) e a
+      legenda a bater com as tarefas de hoje.
+- [ ] Início: a foto do perfil aparece ao lado da saudação (ou a inicial).
+- [ ] Início: streak, nível e tendência aparecem por baixo da lista de hoje.
+- [ ] Tarefas: escrever no campo de pesquisa filtra a lista do separador aberto;
+      o X limpa; sem resultados aparece a mensagem própria.
+
+## 14. Calendário (Lote 3 do redesign)
+- [ ] Mês: um dia com 3+ tarefas mostra 3 pontos; um dia só com tarefas
+      concluídas mostra pontos verdes; com alguma pendente, âmbar.
+- [ ] Mês: a legenda (Pendente / Concluída) aparece por baixo da grelha.
+- [ ] Ano: o mês com mais tarefas está mais destacado que os vazios.
+
+## 15. Progresso e Perfil (Lote 4 do redesign)
+- [ ] Progresso: o cartão Conquistas mostra "N de 9 desbloqueadas"; as bloqueadas
+      têm uma barra de avanço.
+- [ ] Concluir uma tarefa e voltar ao Progresso: "Primeiro passo" fica desbloqueada.
+- [ ] Perfil: nível, pontuação e conquistas aparecem por cima do cartão Insights.
+
+## 16. Definições e Notificações (Lote 5 do redesign)
+- [ ] Perfil: "Testar notificação" toca o som escolhido e vibra (se ligada).
+- [ ] Com notificações desligadas, a mesma linha mostra "Ative as notificações
+      para testar."
+- [ ] "Sobre o GuiaGo" abre a folha com a versão 0.1.0 (1).
+- [ ] Fechar e abrir a app mantém tema, idioma, som, vibração e tolerância.
+- [ ] Android real: permissão de notificações e canal mostram o som escolhido.
+
+## 17. Integração e acabamentos (Lote 6 do redesign)
+- [ ] Abrir "nova tarefa" e voltar: transição suave (fade + subida leve).
+- [ ] Com "Remover animações" ligado no Android: sem transição e fundo parado.
+- [ ] Tamanho de letra do sistema no máximo: nenhum ecrã com faixa amarela de
+      overflow; a barra inferior continua legível.
+- [ ] Telemóvel pequeno (ecrã ~5"): os cinco separadores navegáveis sem cortes.
+- [ ] Tema claro e escuro: todos os ecrãs legíveis sobre o fundo animado.

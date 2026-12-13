@@ -17,6 +17,13 @@ void main() {
   testWidgets(
     'GuiaGoApp boots on Splash, then routes a new user to Welcome',
     (WidgetTester tester) async {
+      // The animated background never settles; reduced motion stops it.
+      tester.platformDispatcher.accessibilityFeaturesTestValue =
+          const FakeAccessibilityFeatures(disableAnimations: true);
+      addTearDown(
+        tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+      );
+
       await tester.pumpWidget(
         ProviderScope(
           overrides: [appDatabaseProvider.overrideWithValue(db)],

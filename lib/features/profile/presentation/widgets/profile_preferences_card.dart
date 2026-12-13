@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../app/theme/app_theme_mode.dart';
+import '../../../../core/app_info.dart';
 import '../../../../design_system/design_system.dart';
 import '../../../../l10n/app_language.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -17,6 +18,8 @@ class ProfilePreferencesCard extends StatelessWidget {
     required this.settings,
     this.onNotificationsChanged,
     this.onSoundTap,
+    this.onTestNotificationTap,
+    this.onAboutTap,
     this.onVibrationChanged,
     this.onTtsChanged,
     this.onSnoozeTap,
@@ -31,6 +34,8 @@ class ProfilePreferencesCard extends StatelessWidget {
   final Settings settings;
   final ValueChanged<bool>? onNotificationsChanged;
   final VoidCallback? onSoundTap;
+  final VoidCallback? onTestNotificationTap;
+  final VoidCallback? onAboutTap;
   final ValueChanged<bool>? onVibrationChanged;
   final ValueChanged<bool>? onTtsChanged;
   final VoidCallback? onSnoozeTap;
@@ -66,6 +71,12 @@ class ProfilePreferencesCard extends StatelessWidget {
               NotificationSound.fromKey(settings.notificationSound),
             ),
             onTap: onSoundTap,
+          ),
+          _ValueRow(
+            icon: Icons.notifications_active_outlined,
+            label: l10n.rowTestNotification,
+            value: '',
+            onTap: onTestNotificationTap,
           ),
           _ValueRow(
             icon: Icons.vibration,
@@ -131,6 +142,12 @@ class ProfilePreferencesCard extends StatelessWidget {
             value: settings.dayEndLabel,
             onTap: onDayEndTap,
           ),
+          _ValueRow(
+            icon: Icons.info_outline,
+            label: l10n.rowAbout,
+            value: AppInfo.version,
+            onTap: onAboutTap,
+          ),
         ],
       ),
     );
@@ -167,10 +184,22 @@ class _ValueRow extends StatelessWidget {
           children: <Widget>[
             Icon(icon, color: AppColors.primary, size: 22),
             const SizedBox(width: AppSpacing.md),
-            Expanded(child: Text(label, style: AppTypography.bodyMedium)),
-            Text(
-              value,
-              style: AppTypography.mono.copyWith(color: AppColors.textPrimary),
+            Expanded(
+              flex: 3,
+              child: Text(label, style: AppTypography.bodyMedium),
+            ),
+            // Long values ("Som do sistema") shrink with an ellipsis
+            // instead of pushing the row out of the card.
+            Flexible(
+              flex: 2,
+              child: Text(
+                value,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.end,
+                style:
+                    AppTypography.mono.copyWith(color: AppColors.textPrimary),
+              ),
             ),
             if (hasSwitch)
               Switch(

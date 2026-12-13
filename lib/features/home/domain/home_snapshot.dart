@@ -28,6 +28,19 @@ sealed class HomeSnapshot with _$HomeSnapshot {
   int get completedCount =>
       todayTasks.where((t) => t.status == OccurrenceStatus.completed).length;
 
+  /// Today's tasks that were snoozed and are still waiting.
+  int get snoozedCount =>
+      todayTasks.where((t) => t.status == OccurrenceStatus.snoozed).length;
+
+  /// Today's tasks that were missed or declined.
+  int get notFulfilledCount => todayTasks
+      .where(
+        (t) =>
+            t.status == OccurrenceStatus.missed ||
+            t.status == OccurrenceStatus.declined,
+      )
+      .length;
+
   bool get hasTasksToday => totalCount > 0;
 
   /// 0.0–1.0. 0 when nothing is scheduled today.

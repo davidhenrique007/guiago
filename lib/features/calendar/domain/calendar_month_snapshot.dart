@@ -4,6 +4,7 @@ class CalendarMonthSnapshot {
   const CalendarMonthSnapshot({
     required this.month,
     required this.taskCountByDay,
+    this.completedCountByDay = const <int, int>{},
   });
 
   /// First day of the month, at local midnight.
@@ -12,5 +13,10 @@ class CalendarMonthSnapshot {
   /// Keyed by day of month (1..31). Days without tasks are absent.
   final Map<int, int> taskCountByDay;
 
+  /// How many of those are completed. Keyed like [taskCountByDay].
+  final Map<int, int> completedCountByDay;
+
   int countFor(int dayOfMonth) => taskCountByDay[dayOfMonth] ?? 0;
+
+  int completedFor(int dayOfMonth) => completedCountByDay[dayOfMonth] ?? 0;
 }

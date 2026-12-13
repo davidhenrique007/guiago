@@ -500,6 +500,88 @@ abstract class AppLocalizations {
 
   /// "14 DE AGOSTO" / "AUGUST 14" (alarm screen).
   String dayAndMonthUpper(DateTime date);
+
+  String get homeLegendCompleted;
+
+  String get homeLegendSnoozed;
+
+  String get homeLegendMissed;
+
+  String get tasksSearchHint;
+
+  String get tasksSearchClear;
+
+  String get tasksNoResultsTitle;
+
+  String get tasksNoResultsMessage;
+
+  String get calendarLegendPending;
+
+  String get calendarLegendDone;
+
+  String get achievementsHeading;
+
+  String achievementsSummary(int unlocked, int total);
+
+  String get achievementsLoadError;
+
+  String get achFirstTaskTitle;
+
+  String get achFirstTaskDesc;
+
+  String get achTasks10Title;
+
+  String get achTasks10Desc;
+
+  String get achTasks50Title;
+
+  String get achTasks50Desc;
+
+  String get achTasks100Title;
+
+  String get achTasks100Desc;
+
+  String get achStreak3Title;
+
+  String get achStreak3Desc;
+
+  String get achStreak7Title;
+
+  String get achStreak7Desc;
+
+  String get achStreak30Title;
+
+  String get achStreak30Desc;
+
+  String get achLevelDisciplinedTitle;
+
+  String get achLevelDisciplinedDesc;
+
+  String get achLevelEliteTitle;
+
+  String get achLevelEliteDesc;
+
+  String profileScorePoints(int n);
+
+  String get profileStatLevel;
+
+  String get profileStatScore;
+
+  String get profileStatAchievements;
+
+  String get rowTestNotification;
+
+  String get testNotificationSent;
+
+  String get testNotificationFailed;
+
+  String get testNotificationDisabled;
+
+  String get rowAbout;
+
+  String aboutVersion(String version);
+
+  String get aboutDescription;
 }
 
 class _AppLocalizationsDelegate

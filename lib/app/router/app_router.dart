@@ -13,6 +13,7 @@ import '../../features/onboarding/presentation/screens/welcome_screen.dart';
 import '../../features/profile/presentation/screens/profile_screen.dart';
 import '../../features/tasks/presentation/screens/task_create_screen.dart';
 import '../../features/tasks/presentation/screens/tasks_screen.dart';
+import 'app_page.dart';
 import 'app_shell.dart';
 
 part 'app_routes.dart';
@@ -31,14 +32,14 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.welcome,
         name: AppRoutes.welcomeName,
-        builder: (BuildContext context, GoRouterState state) =>
-            const WelcomeScreen(),
+        pageBuilder: (BuildContext context, GoRouterState state) =>
+            appPage(state, const WelcomeScreen()),
       ),
       GoRoute(
         path: AppRoutes.onboarding,
         name: AppRoutes.onboardingName,
-        builder: (BuildContext context, GoRouterState state) =>
-            const OnboardingScreen(),
+        pageBuilder: (BuildContext context, GoRouterState state) =>
+            appPage(state, const OnboardingScreen()),
       ),
       StatefulShellRoute.indexedStack(
         builder: (
@@ -111,25 +112,29 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.taskCreate,
         name: AppRoutes.taskCreateName,
-        builder: (BuildContext context, GoRouterState state) {
+        pageBuilder: (BuildContext context, GoRouterState state) {
           // The Calendar passes the selected day as `extra`.
           final Object? extra = state.extra;
-          return TaskCreateScreen(
-            initialDate: extra is DateTime ? extra : null,
+          return appPage(
+            state,
+            TaskCreateScreen(initialDate: extra is DateTime ? extra : null),
           );
         },
       ),
       GoRoute(
         path: AppRoutes.taskEdit,
         name: AppRoutes.taskEditName,
-        builder: (BuildContext context, GoRouterState state) =>
-            TaskCreateScreen(taskId: state.pathParameters['taskId']),
+        pageBuilder: (BuildContext context, GoRouterState state) => appPage(
+          state,
+          TaskCreateScreen(taskId: state.pathParameters['taskId']),
+        ),
       ),
       GoRoute(
         path: AppRoutes.alarm,
         name: AppRoutes.alarmName,
-        builder: (BuildContext context, GoRouterState state) => AlarmScreen(
-          occurrenceId: state.pathParameters['occurrenceId']!,
+        pageBuilder: (BuildContext context, GoRouterState state) => appPage(
+          state,
+          AlarmScreen(occurrenceId: state.pathParameters['occurrenceId']!),
         ),
       ),
     ],

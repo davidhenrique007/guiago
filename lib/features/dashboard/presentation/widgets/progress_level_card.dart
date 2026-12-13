@@ -36,11 +36,15 @@ class ProgressLevelCard extends StatelessWidget {
                 color: AppColors.accent,
               ),
               const SizedBox(width: AppSpacing.sm + 2),
-              Text(
-                LevelTierNames.localized(l10n, tier),
-                style: AppTypography.titleMedium,
+              Expanded(
+                child: Text(
+                  LevelTierNames.localized(l10n, tier),
+                  style: AppTypography.titleMedium,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
-              const Spacer(),
+              const SizedBox(width: AppSpacing.sm),
               Text(
                 '${snapshot.score.total} pts',
                 style: AppTypography.mono.copyWith(

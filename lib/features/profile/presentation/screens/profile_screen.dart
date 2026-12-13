@@ -18,12 +18,14 @@ import '../../../scheduler/domain/notification_sound.dart';
 import '../../../tasks/presentation/widgets/task_create_options.dart';
 import '../../application/profile_photo_providers.dart';
 import '../../domain/profile_photo_store.dart';
+import '../widgets/profile_about_sheet.dart';
 import '../widgets/profile_edit_sheet.dart';
 import '../widgets/profile_header.dart';
 import '../widgets/profile_language_picker.dart';
 import '../widgets/profile_minutes_picker.dart';
 import '../widgets/profile_photo_sheet.dart';
 import '../widgets/profile_preferences_card.dart';
+import '../widgets/profile_progress_card.dart';
 import '../widgets/profile_sound_picker.dart';
 import '../widgets/profile_theme_picker.dart';
 
@@ -138,6 +140,37 @@ class ProfileScreen extends ConsumerWidget {
     );
   }
 
+  /// Fires a notification with the sound and vibration the alarms use, so
+  /// the user can check the permission, the channel and the volume.
+  Future<void> _testNotification(
+    BuildContext context,
+    WidgetRef ref,
+    Settings settings,
+  ) async {
+    final AppLocalizations l10n = context.l10n;
+    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
+    if (!settings.notificationsEnabled) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.testNotificationDisabled)),
+      );
+      return;
+    }
+    final Result<void> result =
+        await ref.read(alarmSoundPreviewerProvider).preview(
+              NotificationSound.fromKey(settings.notificationSound),
+              vibration: settings.vibrationEnabled,
+            );
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(
+          result.isSuccess
+              ? l10n.testNotificationSent
+              : l10n.testNotificationFailed,
+        ),
+      ),
+    );
+  }
+
   Future<void> _pickSound(
     BuildContext context,
     WidgetRef ref,
@@ -239,9 +272,9 @@ class ProfileScreen extends ConsumerWidget {
     );
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: Colors.transparent,
       appBar: AppBar(
-        backgroundColor: AppColors.background,
+        backgroundColor: Colors.transparent,
         elevation: 0,
         title: Text(context.l10n.profileTitle, style: AppTypography.titleLarge),
       ),
@@ -266,6 +299,8 @@ class ProfileScreen extends ConsumerWidget {
                         onPhotoTap: () => _changePhoto(context, ref, value),
                       ),
                       const SizedBox(height: AppSpacing.lg),
+                      const ProfileProgressCard(),
+                      const SizedBox(height: AppSpacing.md),
                       AppCard(
                         onTap: () =>
                             context.pushNamed(AppRoutes.profileInsightsName),
@@ -310,6 +345,9 @@ class ProfileScreen extends ConsumerWidget {
                           affectsAlarms: true,
                         ),
                         onSoundTap: () => _pickSound(context, ref, value),
+                        onTestNotificationTap: () =>
+                            _testNotification(context, ref, value),
+                        onAboutTap: () => ProfileAboutSheet.show(context),
                         onVibrationChanged: (bool enabled) => _save(
                           context,
                           ref,

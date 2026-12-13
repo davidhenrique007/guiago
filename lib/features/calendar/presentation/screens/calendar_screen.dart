@@ -19,6 +19,7 @@ import '../../domain/calendar_view_mode.dart';
 import '../../domain/calendar_year_snapshot.dart';
 import '../widgets/calendar_day_list.dart';
 import '../widgets/calendar_day_navigator.dart';
+import '../widgets/calendar_legend.dart';
 import '../widgets/calendar_month_grid.dart';
 import '../widgets/calendar_view_selector.dart';
 import '../widgets/calendar_week_strip.dart';
@@ -131,9 +132,9 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     );
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: Colors.transparent,
       appBar: AppBar(
-        backgroundColor: AppColors.background,
+        backgroundColor: Colors.transparent,
         elevation: 0,
         title: Text(
           context.l10n.calendarTitle,
@@ -196,7 +197,9 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
           ),
       ] else ...<Widget>[
         _monthGrid(),
-        const SizedBox(height: AppSpacing.lg),
+        const SizedBox(height: AppSpacing.sm),
+        const CalendarLegend(),
+        const SizedBox(height: AppSpacing.md),
         Text(
           context.l10n.longDate(_selectedDay),
           style: AppTypography.bodyMedium,
@@ -291,9 +294,15 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
       AsyncData<CalendarMonthSnapshot>(:final value) => value.taskCountByDay,
       _ => const <int, int>{},
     };
+    final Map<int, int> completed = switch (monthAsync) {
+      AsyncData<CalendarMonthSnapshot>(:final value) =>
+        value.completedCountByDay,
+      _ => const <int, int>{},
+    };
     return CalendarMonthGrid(
       selectedDay: _selectedDay,
       taskCountByDay: counts,
+      completedCountByDay: completed,
       onSelected: (DateTime day) => setState(() => _selectedDay = day),
       onPreviousMonth: () => _shiftMonth(-1),
       onNextMonth: () => _shiftMonth(1),

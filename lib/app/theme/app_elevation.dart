@@ -8,7 +8,7 @@ abstract final class AppElevation {
 
   static const List<BoxShadow> fab = <BoxShadow>[
     BoxShadow(
-      color: Color(0x802FBF83),
+      color: Color(0x8016D6A0),
       blurRadius: 28,
       spreadRadius: -8,
       offset: Offset(0, 12),

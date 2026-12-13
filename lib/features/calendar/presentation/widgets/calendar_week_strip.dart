@@ -27,16 +27,19 @@ class CalendarWeekStrip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final List<DateTime> days = weekOf(selectedDay);
+    // Seven equal columns: a fixed 44 px each overflowed on 320 px
+    // screens.
     return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: <Widget>[
         for (final DateTime day in days)
-          _WeekDay(
-            day: day,
-            isSelected: day.year == selectedDay.year &&
-                day.month == selectedDay.month &&
-                day.day == selectedDay.day,
-            onTap: () => onSelected(day),
+          Expanded(
+            child: _WeekDay(
+              day: day,
+              isSelected: day.year == selectedDay.year &&
+                  day.month == selectedDay.month &&
+                  day.day == selectedDay.day,
+              onTap: () => onSelected(day),
+            ),
           ),
       ],
     );
@@ -69,38 +72,42 @@ class _WeekDay extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(AppRadius.md),
-        child: SizedBox(
-          width: 44,
-          height: 64,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: <Widget>[
-              Text(
-                l10n.weekdayShort(day.weekday).toUpperCase(),
-                style: AppTypography.label.copyWith(fontSize: 10),
-              ),
-              const SizedBox(height: AppSpacing.sm - 1),
-              AnimatedContainer(
-                duration: AppDurations.fast,
-                curve: AppCurves.standard,
-                width: 32,
-                height: 32,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: isSelected ? AppColors.primary : Colors.transparent,
+        child: ConstrainedBox(
+          // Grows with the system font instead of clipping the column.
+          constraints: const BoxConstraints(minHeight: 64),
+          child: Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: <Widget>[
+                Text(
+                  l10n.weekdayShort(day.weekday).toUpperCase(),
+                  style: AppTypography.label.copyWith(fontSize: 10),
                 ),
-                child: Text(
-                  '${day.day}',
-                  style: AppTypography.mono.copyWith(
-                    color: isSelected
-                        ? AppColors.textOnPrimary
-                        : AppColors.textSecondary,
-                    fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
+                const SizedBox(height: AppSpacing.sm - 1),
+                AnimatedContainer(
+                  duration: AppDurations.fast,
+                  curve: AppCurves.standard,
+                  width: 32,
+                  height: 32,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: isSelected ? AppColors.primary : Colors.transparent,
+                  ),
+                  child: Text(
+                    '${day.day}',
+                    style: AppTypography.mono.copyWith(
+                      color: isSelected
+                          ? AppColors.textOnPrimary
+                          : AppColors.textSecondary,
+                      fontWeight:
+                          isSelected ? FontWeight.w600 : FontWeight.w400,
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

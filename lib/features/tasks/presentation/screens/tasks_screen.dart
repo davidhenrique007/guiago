@@ -12,6 +12,7 @@ import '../../application/tasks_view_state.dart';
 import '../widgets/task_item_actions_sheet.dart';
 import '../widgets/tasks_empty_state.dart';
 import '../widgets/tasks_list_section.dart';
+import '../widgets/tasks_search_field.dart';
 import '../widgets/tasks_segment_bar.dart';
 
 /// The Tasks tab: the single place where tasks are created. Shows the
@@ -26,6 +27,7 @@ class TasksScreen extends ConsumerStatefulWidget {
 
 class _TasksScreenState extends ConsumerState<TasksScreen> {
   TasksSegment _segment = TasksSegment.today;
+  String _query = '';
 
   Future<void> _createTask() async {
     await context.pushNamed(AppRoutes.taskCreateName);
@@ -85,9 +87,9 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
     );
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: Colors.transparent,
       appBar: AppBar(
-        backgroundColor: AppColors.background,
+        backgroundColor: Colors.transparent,
         elevation: 0,
         title: Text(context.l10n.tasksTitle, style: AppTypography.titleLarge),
       ),
@@ -111,6 +113,10 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
                 selected: _segment,
                 onSelected: (TasksSegment value) =>
                     setState(() => _segment = value),
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              TasksSearchField(
+                onChanged: (String value) => setState(() => _query = value),
               ),
               const SizedBox(height: AppSpacing.md),
               // Pattern-matching, not `.when()` — same convention as
@@ -139,11 +145,19 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
   }
 
   Widget _content(TasksSnapshot snapshot) {
-    final List<TaskListItem> items = switch (_segment) {
+    final List<TaskListItem> all = switch (_segment) {
       TasksSegment.today => snapshot.today,
       TasksSegment.upcoming => snapshot.upcoming,
       TasksSegment.completed => snapshot.completed,
     };
+    final List<TaskListItem> items = TasksSearchField.filter(all, _query);
+    if (items.isEmpty && all.isNotEmpty) {
+      return AppEmptyState(
+        title: context.l10n.tasksNoResultsTitle,
+        message: context.l10n.tasksNoResultsMessage,
+        icon: Icons.search_off_outlined,
+      );
+    }
     if (items.isEmpty) {
       return TasksEmptyState(
         segment: _segment,

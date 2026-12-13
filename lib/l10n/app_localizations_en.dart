@@ -760,4 +760,130 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String dayAndMonthUpper(DateTime date) =>
       '${monthName(date.month).toUpperCase()} ${date.day}';
+
+  @override
+  String get homeLegendCompleted => 'Completed';
+
+  @override
+  String get homeLegendSnoozed => 'Snoozed';
+
+  @override
+  String get homeLegendMissed => 'Not done';
+
+  @override
+  String get tasksSearchHint => 'Search tasks';
+
+  @override
+  String get tasksSearchClear => 'Clear search';
+
+  @override
+  String get tasksNoResultsTitle => 'No tasks found';
+
+  @override
+  String get tasksNoResultsMessage => 'Try another word.';
+
+  @override
+  String get calendarLegendPending => 'Pending';
+
+  @override
+  String get calendarLegendDone => 'Done';
+
+  @override
+  String get achievementsHeading => 'ACHIEVEMENTS';
+
+  @override
+  String achievementsSummary(int unlocked, int total) =>
+      '$unlocked of $total unlocked';
+
+  @override
+  String get achievementsLoadError => 'Could not load the achievements.';
+
+  @override
+  String get achFirstTaskTitle => 'First step';
+
+  @override
+  String get achFirstTaskDesc => 'Complete your first task.';
+
+  @override
+  String get achTasks10Title => 'Getting going';
+
+  @override
+  String get achTasks10Desc => 'Complete 10 tasks.';
+
+  @override
+  String get achTasks50Title => 'Unstoppable';
+
+  @override
+  String get achTasks50Desc => 'Complete 50 tasks.';
+
+  @override
+  String get achTasks100Title => 'Centurion';
+
+  @override
+  String get achTasks100Desc => 'Complete 100 tasks.';
+
+  @override
+  String get achStreak3Title => 'Three in a row';
+
+  @override
+  String get achStreak3Desc => 'Reach a 3-day streak.';
+
+  @override
+  String get achStreak7Title => 'Perfect week';
+
+  @override
+  String get achStreak7Desc => 'Reach a 7-day streak.';
+
+  @override
+  String get achStreak30Title => 'Iron month';
+
+  @override
+  String get achStreak30Desc => 'Reach a 30-day streak.';
+
+  @override
+  String get achLevelDisciplinedTitle => 'Disciplined';
+
+  @override
+  String get achLevelDisciplinedDesc => 'Reach the Disciplined level.';
+
+  @override
+  String get achLevelEliteTitle => 'Elite';
+
+  @override
+  String get achLevelEliteDesc => 'Reach the Elite level.';
+
+  @override
+  String profileScorePoints(int n) => '$n points';
+
+  @override
+  String get profileStatLevel => 'Level';
+
+  @override
+  String get profileStatScore => 'Score';
+
+  @override
+  String get profileStatAchievements => 'Achievements';
+
+  @override
+  String get rowTestNotification => 'Test notification';
+
+  @override
+  String get testNotificationSent => 'Test notification sent.';
+
+  @override
+  String get testNotificationFailed => 'Could not send the test notification.';
+
+  @override
+  String get testNotificationDisabled => 'Turn notifications on to test.';
+
+  @override
+  String get rowAbout => 'About GuiaGo';
+
+  @override
+  String aboutVersion(String version) => 'Version $version';
+
+  @override
+  String get aboutDescription =>
+      'A personal productivity app that works offline. Your '
+      'tasks and preferences stay on your phone.';
 }

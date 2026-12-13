@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../design_system/design_system.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../achievements/application/achievements_controller.dart';
+import '../../../achievements/presentation/widgets/achievements_card.dart';
 import '../../application/dashboard_controller.dart';
 import '../../domain/dashboard_period.dart';
 import '../../domain/dashboard_snapshot.dart';
@@ -35,9 +37,9 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
     );
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: Colors.transparent,
       appBar: AppBar(
-        backgroundColor: AppColors.background,
+        backgroundColor: Colors.transparent,
         elevation: 0,
         title: Text(
           context.l10n.progressTitle,
@@ -49,6 +51,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
           color: AppColors.primary,
           onRefresh: () async {
             ref.read(dashboardControllerProvider(_period).notifier).refresh();
+            ref.read(achievementsControllerProvider.notifier).refresh();
             await ref.read(dashboardControllerProvider(_period).future);
           },
           child: ListView(
@@ -75,6 +78,8 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                       ProgressLevelCard(snapshot: value),
                       const SizedBox(height: AppSpacing.md),
                       DashboardTrendSection(snapshot: value),
+                      const SizedBox(height: AppSpacing.md),
+                      const AchievementsCard(),
                       const SizedBox(height: AppSpacing.md),
                       const ObjectiveCard(),
                     ],

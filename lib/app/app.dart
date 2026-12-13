@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/result/result.dart';
+import '../design_system/components/app_animated_background.dart';
 import '../features/calendar/application/calendar_controller.dart';
 import '../features/dashboard/application/dashboard_controller.dart';
 import '../features/home/application/home_controller.dart';
@@ -124,8 +125,25 @@ class _GuiaGoAppState extends ConsumerState<GuiaGoApp>
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-      builder: themedAppBuilder,
+      builder: _appBuilder,
       routerConfig: router,
     );
   }
+}
+
+/// Largest text scale the layouts are built for. The system setting is
+/// honoured up to this value; beyond it fixed-height rows (tab bar,
+/// cards) would clip.
+const double maxTextScaleFactor = 1.4;
+
+/// The palette follows the theme, and the animated background sits
+/// behind every screen (the screens' Scaffolds are transparent).
+Widget _appBuilder(BuildContext context, Widget? child) {
+  return MediaQuery.withClampedTextScaling(
+    maxScaleFactor: maxTextScaleFactor,
+    child: themedAppBuilder(
+      context,
+      AppAnimatedBackground(child: child ?? const SizedBox.shrink()),
+    ),
+  );
 }

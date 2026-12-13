@@ -31,19 +31,21 @@ class ProgressStreakCard extends StatelessWidget {
                 color: AppColors.accent,
               ),
               const SizedBox(width: AppSpacing.md),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Text(
-                    l10n.daysCount(current),
-                    style: AppTypography.titleLarge,
-                  ),
-                  const SizedBox(height: 3),
-                  Text(
-                    l10n.bestStreak(longest),
-                    style: AppTypography.bodyMedium,
-                  ),
-                ],
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(
+                      l10n.daysCount(current),
+                      style: AppTypography.titleLarge,
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      l10n.bestStreak(longest),
+                      style: AppTypography.bodyMedium,
+                    ),
+                  ],
+                ),
               ),
             ],
           ),

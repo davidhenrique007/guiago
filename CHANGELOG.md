@@ -31,6 +31,31 @@
 - `HomeGreeting` uses `PtDateLabels`; its text is unchanged.
 - Router: Calendar branch uses `CalendarScreen` instead of the placeholder.
 
+## [Unreleased] — Redesign (Lote 6: Integração e acabamentos)
+
+### Added
+- `appPage`: fade + small upward slide for screens opened over the tabs
+  (create/edit task, alarm, welcome, onboarding); instant with reduced motion.
+- System text size is honoured up to 1.4x (`maxTextScaleFactor`); above that
+  fixed-height rows would clip.
+### Fixed
+- Overflow found by the new tests on small screens / large fonts: streak card,
+  level card, calendar week strip (7 equal columns, grows with font), `AppButton` long labels (now wrap up to 2 lines), date/time
+  picker tiles on the create-task screen.
+
+- Tests: `test/app/small_screen_test.dart` (320x568, 2.0x system font, every
+  tab, open create screen).
+
+## [Unreleased] — Redesign (Lote 5: Definições e Notificações)
+
+### Added
+- Perfil: row "Testar notificação" (plays the chosen sound/vibration; asks to
+  enable notifications first when they are off).
+- Perfil: row "Sobre o GuiaGo" + sheet with name, slogan, version and
+  description. `AppInfo` holds the version (no new dependency); a test keeps it
+  equal to `pubspec.yaml`.
+- Tests: `profile_about_test.dart`, `app_info_test.dart`.
+
 ## [Unreleased] — UI alignment (Lote 4: Progresso + Insights)
 
 ### Added
@@ -690,3 +715,67 @@ K (idioma PT/EN), P (foto de perfil).
 ### Known gaps
 - Título/descrição das tarefas (texto do utilizador), nomes dos canais Android
   e texto da notificação de teste de som continuam em português.
+
+## [Unreleased] — Redesign, Lote 1 (fundação visual)
+
+### Added
+- `AppAnimatedBackground` + `AppBackgroundPainter`: ondas luminosas, brilhos e
+  partículas só no fundo; pára com movimento reduzido, em segundo plano e com
+  a rota escondida. ADR-016.
+
+### Changed
+- Paleta escura: azul-marinho + esmeralda (contraste AA mantido).
+- Ecrãs com `Scaffold`/`AppBar` transparentes sobre o fundo animado.
+
+## [Unreleased] — Redesign, Lote 2 (Início e Tarefas)
+
+### Added
+- `AppProgressRing`: anel de progresso com gradiente e percentagem.
+- Início: anel de progresso de hoje com legenda (Concluídas / Com Snooze /
+  Não cumpridas), avatar na saudação e, por baixo da lista, streak, nível e
+  tendência dos últimos 7 dias (os mesmos números do separador Progresso).
+- Tarefas: pesquisa por título (ignora maiúsculas) e estado "nenhuma tarefa
+  encontrada".
+- `HomeSnapshot.snoozedCount` / `notFulfilledCount`.
+
+### Regra da percentagem de produtividade (Início)
+`concluídas / agendadas para hoje`. Tarefas com snooze, perdidas ou recusadas
+contam no total mas não como concluídas. Sem tarefas hoje: 0 %.
+
+### Pendente (ainda não feito neste lote)
+- Conclusão rápida e adiamento a partir da lista do separador Tarefas (existem
+  no Início, para as tarefas de hoje).
+- Filtros por prioridade/estado no separador Tarefas.
+
+## [Unreleased] — Redesign, Lote 3 (Calendário)
+
+### Added
+- Mês: pontos por tarefa (até 3) em cada dia — verdes quando tudo está
+  concluído, âmbar enquanto houver pendentes — e uma legenda por baixo da
+  grelha (`CalendarLegend`).
+- Ano: cada mês é tingido conforme a sua actividade em relação ao mês mais
+  cheio do ano (`intensityOf`), para ver onde há mais concentração.
+- `CalendarMonthSnapshot.completedCountByDay` / `completedFor`.
+
+### Já existia (Fase 9) e não foi tocado
+- Vistas Dia/Mês/Ano, navegação por dia/mês/ano, criação de tarefa a partir
+  do dia escolhido, várias tarefas por dia, detalhe da tarefa, janela do dia.
+
+## [Unreleased] — Redesign, Lote 4 (Progresso e Perfil)
+
+### Added
+- Conquistas: 9, calculadas (sem tabela nova) a partir das tarefas concluídas,
+  do melhor streak e do nível — primeira tarefa; 10/50/100 tarefas; streak de
+  3/7/30 dias; níveis Disciplinado e Elite. Feature `achievements`
+  (domain/application/data/presentation).
+- Progresso: cartão "Conquistas" com o estado e o avanço de cada uma.
+- Perfil: cartão com nível, pontuação e conquistas desbloqueadas.
+- As conquistas recarregam com as restantes vistas (`refreshTaskViews`).
+
+### Já existia e não foi tocado
+- Progresso: percentagem, períodos hoje/semana/mês, tendência, streak, nível.
+- Perfil: foto, nome, objetivo, definições, Insights.
+
+### Pendente
+- Histórico de produtividade por dia e evolução de hábitos além da tendência
+  existente (7/30 dias).

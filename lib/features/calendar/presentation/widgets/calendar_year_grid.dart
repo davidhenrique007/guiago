@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../../../design_system/design_system.dart';
@@ -31,6 +33,7 @@ class CalendarYearGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     final DateTime now = DateTime.now();
     final AppLocalizations l10n = context.l10n;
+    final int busiest = taskCountByMonth.values.fold<int>(0, math.max);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -70,6 +73,7 @@ class CalendarYearGrid extends StatelessWidget {
               _MonthTile(
                 name: l10n.monthName(month),
                 count: taskCountByMonth[month] ?? 0,
+                busiest: busiest,
                 isCurrent: year == now.year && month == now.month,
                 onTap: () => onMonthSelected(DateTime(year, month)),
               ),
@@ -80,16 +84,26 @@ class CalendarYearGrid extends StatelessWidget {
   }
 }
 
+/// How busy a month is, from 0 (empty) to 1 (the busiest of the year):
+/// what tints its tile, so the months with most activity stand out.
+@visibleForTesting
+double intensityOf(int count, int busiest) =>
+    (count <= 0 || busiest <= 0) ? 0 : (count / busiest).clamp(0.0, 1.0);
+
 class _MonthTile extends StatelessWidget {
   const _MonthTile({
     required this.name,
     required this.count,
+    required this.busiest,
     required this.isCurrent,
     required this.onTap,
   });
 
   final String name;
   final int count;
+
+  /// The count of the busiest month of the year (0 when none has tasks).
+  final int busiest;
   final bool isCurrent;
   final VoidCallback onTap;
 
@@ -97,6 +111,7 @@ class _MonthTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = context.l10n;
     final bool hasTasks = count > 0;
+    final double intensity = intensityOf(count, busiest);
     return Semantics(
       button: true,
       label: hasTasks ? '$name, ${l10n.taskCount(count)}' : name,
@@ -105,7 +120,10 @@ class _MonthTile extends StatelessWidget {
         onTap: onTap,
         child: Container(
           decoration: BoxDecoration(
-            color: AppColors.surface,
+            color: Color.alphaBlend(
+              AppColors.primary.withValues(alpha: 0.28 * intensity),
+              AppColors.surface,
+            ),
             borderRadius: BorderRadius.circular(AppRadius.field),
             border: Border.all(
               color: isCurrent ? AppColors.primary : AppColors.borderSoft,

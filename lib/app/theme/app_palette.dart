@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-/// One complete set of GuiaGo colors. There are two: [dark] (the
-/// original look, emerald on near-black) and [light].
+/// One complete set of GuiaGo colors. There are two: [dark] (navy
+/// blue with electric blue and emerald) and [light].
 ///
 /// Widgets never read a palette directly: they use the stable role
 /// names of `AppColors`, which resolve to [current]. `PaletteScope`
@@ -32,22 +32,22 @@ class AppPalette {
 
   static const AppPalette dark = AppPalette(
     brightness: Brightness.dark,
-    primary: Color(0xFF2FBF83),
-    primaryVariant: Color(0xFF1F8F60),
-    accent: Color(0xFFE8A94C),
-    backgroundVoid: Color(0xFF070B09),
-    background: Color(0xFF0A100D),
-    surface: Color(0xFF121A16),
-    surfaceMuted: Color(0xFF1A241E),
-    textPrimary: Color(0xFFF2F5F3),
-    textSecondary: Color(0xFF8EA296),
-    textTertiary: Color(0xFF5C6B63),
-    textOnPrimary: Color(0xFF06120C),
-    success: Color(0xFF2FBF83),
-    warning: Color(0xFFE8A94C),
-    error: Color(0xFFE2685F),
-    border: Color(0xFF22302A),
-    borderSoft: Color(0xFF182019),
+    primary: Color(0xFF16D6A0),
+    primaryVariant: Color(0xFF00A978),
+    accent: Color(0xFFFFBD36),
+    backgroundVoid: Color(0xFF030B19),
+    background: Color(0xFF061126),
+    surface: Color(0xFF0D1D38),
+    surfaceMuted: Color(0xFF132B4D),
+    textPrimary: Color(0xFFF4F8FF),
+    textSecondary: Color(0xFFA3B5CE),
+    textTertiary: Color(0xFF6C80A0),
+    textOnPrimary: Color(0xFF042033),
+    success: Color(0xFF16D6A0),
+    warning: Color(0xFFFFBD36),
+    error: Color(0xFFFF626C),
+    border: Color(0xFF1F3A5F),
+    borderSoft: Color(0xFF152B49),
   );
 
   static const AppPalette light = AppPalette(
